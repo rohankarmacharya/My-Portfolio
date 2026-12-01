@@ -1,11 +1,25 @@
 import {
-  SiGo, SiTypescript, SiJavascript, SiPython,
-  SiExpress, SiNodedotjs,
-  SiPostgresql, SiMongodb, SiMysql, SiRedis,
+  SiGo,
+  SiTypescript,
+  SiJavascript,
+  SiPython,
+  SiExpress,
+  SiNodedotjs,
+  SiPostgresql,
+  SiMongodb,
+  SiMysql,
+  SiRedis,
   SiPrisma,
-  SiDocker, SiGit, SiGithub,
-  SiReact, SiNextdotjs, SiTailwindcss,
-  SiSwagger, SiFirebase, SiGooglegemini, SiLangchain,
+  SiDocker,
+  SiGit,
+  SiGithub,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiSwagger,
+  SiFirebase,
+  SiGooglegemini,
+  SiLangchain,
 } from "react-icons/si";
 
 // Rotating hero descriptor lines — each one is a real, specific claim, not a buzzword.
@@ -18,7 +32,14 @@ export const heroLines = [
 
 // Floating background chips in the hero — kept short, mono-styled.
 export const heroFloatingTags = [
-  "Go", "Node.js", "TypeScript", "PostgreSQL", "Redis", "Docker", "REST", "RBAC",
+  "Go",
+  "Node.js",
+  "TypeScript",
+  "PostgreSQL",
+  "Redis",
+  "Docker",
+  "REST",
+  "RBAC",
 ];
 
 // "Technical Philosophy" principle cards in the About section.
@@ -115,7 +136,11 @@ export const techStack = [
 // these are estimated years-of-experience or client counts.
 export const stats = [
   { value: 5, suffix: "", label: "Flagship systems designed" },
-  { value: techStack.reduce((n, g) => n + g.items.length, 0), suffix: "+", label: "Technologies across the stack" },
+  {
+    value: techStack.reduce((n, g) => n + g.items.length, 0),
+    suffix: "+",
+    label: "Technologies across the stack",
+  },
   { value: 4, suffix: "", label: "Database engines" },
   { value: 3, suffix: "", label: "Auth layers — JWT, RBAC, 2FA" },
 ];
@@ -125,7 +150,8 @@ export const projects = [
   {
     slug: "grc-platform",
     name: "GRC Platform",
-    thesis: "An enterprise Governance, Risk & Compliance platform for organizations that can't afford ambiguity in who can see or change what.",
+    thesis:
+      "An enterprise Governance, Risk & Compliance platform for organizations that can't afford ambiguity in who can see or change what.",
     context:
       "Built to help enterprise teams manage compliance frameworks, audits, and risk workflows in one place. The hard part isn't the CRUD — it's making sure every action is attributable, every permission is scoped correctly, and the system holds up under audit scrutiny. Clean Architecture keeps the domain rules (who can approve what, how frameworks map to controls) independent of the delivery layer, so the platform can grow new compliance modules without rewriting the core.",
     highlights: [
@@ -144,7 +170,8 @@ export const projects = [
   {
     slug: "school-erp",
     name: "School ERP",
-    thesis: "A school administration backend that turns student records, fees, and installment plans into one coherent system instead of three disconnected spreadsheets.",
+    thesis:
+      "A school administration backend that turns student records, fees, and installment plans into one coherent system instead of three disconnected spreadsheets.",
     context:
       "Covers student management and fee management end to end, including installment scheduling — the part that usually breaks when a family pays late or partially. It integrates with Tigg for accounting, so a fee payment inside the ERP reflects correctly in the school's books without manual reconciliation.",
     highlights: [
@@ -160,46 +187,33 @@ export const projects = [
   {
     slug: "tigg-sdk",
     name: "Tigg SDK Integration",
-    thesis: "An integration layer over Tigg's accounting APIs — contacts, journals, and accounts — so other systems can post financial data without touching accounting internals directly.",
+    thesis:
+      "An integration layer over Tigg's accounting APIs — contacts, journals, and accounts — so other systems can post financial data without touching accounting internals directly.",
     context:
       "Wraps Tigg's accounting primitives (contacts, journal entries, chart of accounts) behind a consistent interface, used by the School ERP and other internal systems to keep financial records in sync. The goal was a boundary clean enough that consuming systems never need to know how Tigg models a transaction internally.",
-    highlights: [
-      "Accounting APIs",
-      "Contacts",
-      "Journals",
-      "Accounts",
-      "Financial data sync",
-    ],
+    highlights: ["Accounting APIs", "Contacts", "Journals", "Accounts", "Financial data sync"],
     stack: ["Node.js", "TypeScript", "REST APIs"],
     visual: "tigg",
   },
   {
     slug: "rbcommerce",
     name: "RBCommerce",
-    thesis: "A backend API for an e-commerce platform — products, orders, and inventory, built to stay predictable as catalog size and order volume grow.",
+    thesis:
+      "A backend API for an e-commerce platform — products, orders, and inventory, built to stay predictable as catalog size and order volume grow.",
     context:
       "Handles the core commerce data model and the request paths that matter most under load: browsing, checkout, and order state changes. Authentication and clear API boundaries keep the storefront and admin surfaces working against the same reliable contract.",
-    highlights: [
-      "Product catalog",
-      "Order management",
-      "Inventory",
-      "Authentication",
-      "REST API design",
-    ],
+    highlights: ["Product catalog", "Order management", "Inventory", "Authentication", "REST API design"],
     stack: ["Node.js", "Express", "PostgreSQL", "JWT"],
     visual: "rbcommerce",
   },
   {
     slug: "aatmaveda",
     name: "AatmaVeda Backend",
-    thesis: "A backend for a content and knowledge-sharing platform, built around clear content models and straightforward API access for the client apps that consume it.",
+    thesis:
+      "A backend for a content and knowledge-sharing platform, built around clear content models and straightforward API access for the client apps that consume it.",
     context:
       "Focused on structuring and serving content reliably — the unglamorous but essential work of getting data modeling, retrieval, and API boundaries right so the frontend never has to work around the backend.",
-    highlights: [
-      "Content modeling",
-      "REST APIs",
-      "Authentication",
-    ],
+    highlights: ["Content modeling", "REST APIs", "Authentication"],
     stack: ["Node.js", "TypeScript", "MongoDB"],
     visual: "aatmaveda",
   },
@@ -240,17 +254,20 @@ export const journey = [
   {
     stage: "Foundations",
     title: "BSc. Computer Science & Information Technology",
-    detail: "Nagarjuna College of Information Technology (NCIT), Lalitpur — expected graduation February 2026.",
+    detail:
+      "Nagarjuna College of Information Technology (NCIT), Lalitpur — expected graduation February 2026.",
   },
   {
     stage: "Building",
     title: "From frontend projects to backend systems",
-    detail: "Moved from React/Next.js class projects toward backend-first work — clean architecture, RBAC, and multi-service systems like the GRC Platform and School ERP.",
+    detail:
+      "Moved from React/Next.js class projects toward backend-first work — clean architecture, RBAC, and multi-service systems like the GRC Platform and School ERP.",
   },
   {
     stage: "Now",
     title: "Currently exploring",
-    detail: "Go's concurrency model, distributed-systems patterns, and AI-native backends built around Gemini and LangChain.",
+    detail:
+      "Go's concurrency model, distributed-systems patterns, and AI-native backends built around Gemini and LangChain.",
   },
 ];
 
@@ -260,7 +277,8 @@ export const personalProjects = [
   {
     slug: "bodhya-react",
     title: "Bodhya",
-    description: "An e-commerce storefront for Bodhya, my self-owned apparel brand — product browsing, cart, and checkout.",
+    description:
+      "An e-commerce storefront for Bodhya, my self-owned apparel brand — product browsing, cart, and checkout.",
     stack: ["React"],
     link: "https://github.com/rohankarmacharya/Bodhya-React",
     visual: "bodhya",
@@ -268,7 +286,8 @@ export const personalProjects = [
   {
     slug: "sujhavmitra",
     title: "SujhavMitra",
-    description: "A personalized recommendation system for books and movies, using content-based and collaborative filtering.",
+    description:
+      "A personalized recommendation system for books and movies, using content-based and collaborative filtering.",
     stack: ["React", "Python", "Flask"],
     link: "https://github.com/rohankarmacharya/SujhavMitra",
     visual: "sujhavmitra",
@@ -276,7 +295,8 @@ export const personalProjects = [
   {
     slug: "barcode-pdf417-reader",
     title: "Barcode / PDF417 Reader",
-    description: "A barcode and PDF-417 reader for store checkout, decoding codes straight from a camera feed with Python.",
+    description:
+      "A barcode and PDF-417 reader for store checkout, decoding codes straight from a camera feed with Python.",
     stack: ["Python", "OpenCV", "React"],
     link: "https://github.com/rohankarmacharya/BarCode_PDF417_reader",
     visual: "barcode",
@@ -284,7 +304,8 @@ export const personalProjects = [
   {
     slug: "digital-yatra-nepal",
     title: "Digital Yatra Nepal",
-    description: "A tourism companion for Nepal — destinations, recommendations, travel news, and passport/portal info for visitors.",
+    description:
+      "A tourism companion for Nepal — destinations, recommendations, travel news, and passport/portal info for visitors.",
     stack: ["TypeScript", "React"],
     link: "https://github.com/rohankarmacharya/Digital-Yatra-Nepal",
     visual: "yatra",
@@ -293,9 +314,21 @@ export const personalProjects = [
 
 // "Off the clock" — personality expressed visually/quietly, not as paragraphs.
 export const personalityItems = [
-  { key: "music", label: "Music", caption: "Usually something in the background while reading a stack trace." },
-  { key: "cinematography", label: "Cinematography", caption: "Drawn to how framing and light do the storytelling work." },
-  { key: "fragrance", label: "Fragrances", caption: "Same instinct as API design — composition, balance, restraint." },
+  {
+    key: "music",
+    label: "Music",
+    caption: "Usually something in the background while reading a stack trace.",
+  },
+  {
+    key: "cinematography",
+    label: "Cinematography",
+    caption: "Drawn to how framing and light do the storytelling work.",
+  },
+  {
+    key: "fragrance",
+    label: "Fragrances",
+    caption: "Same instinct as API design — composition, balance, restraint.",
+  },
 ];
 
 // Command palette actions.

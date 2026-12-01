@@ -3,16 +3,19 @@ import Script from "next/script";
 import "./globals.css";
 
 const outfit = Outfit({
-  subsets: ["latin"], weight: ["400", "500", "600", "700"]
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"], weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-jetbrains-mono",
 });
 
 const TITLE = "Rohan Karmacharya — Backend Developer";
-const DESCRIPTION = "Portfolio of Rohan Karmacharya, a backend developer building scalable systems with Go, Node.js and TypeScript — clean architecture, RBAC, and AI-integrated APIs.";
+const DESCRIPTION =
+  "Portfolio of Rohan Karmacharya, a backend developer building scalable systems with Go, Node.js and TypeScript — clean architecture, RBAC, and AI-integrated APIs.";
 
 export const metadata = {
   metadataBase: new URL("https://my-portfolio-two-sigma-z37cyvf5yz.vercel.app"),
@@ -49,8 +52,7 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
       <body
-        className={`${outfit.className} ${jetbrainsMono.variable} antialiased leading-8
-        overflow-x-hidden bg-bg text-fg transition-colors duration-300`}
+        className={`${outfit.className} ${jetbrainsMono.variable} overflow-x-hidden bg-bg leading-8 text-fg antialiased transition-colors duration-300`}
         suppressHydrationWarning
       >
         {children}

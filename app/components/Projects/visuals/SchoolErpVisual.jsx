@@ -1,18 +1,18 @@
 "use client";
 
-import React from 'react'
-import { motion, useReducedMotion } from "motion/react"
+import React from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 // Installment bars fill in on reveal, then a recurring scan sweeps across the
 // ledger — an unmistakable, continuous "still checking installments" motion.
 const SchoolErpVisual = () => {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotion();
   const rows = [
     { y: 40, width: 0.9 },
     { y: 64, width: 0.65 },
     { y: 88, width: 0.4 },
     { y: 112, width: 0.2 },
-  ]
+  ];
 
   return (
     <>
@@ -24,7 +24,7 @@ const SchoolErpVisual = () => {
             y={row.y}
             height="10"
             rx="5"
-            fill={i === 0 ? 'var(--color-accent-2)' : 'var(--color-accent)'}
+            fill={i === 0 ? "var(--color-accent-2)" : "var(--color-accent)"}
             initial={{ width: 0 }}
             whileInView={{ width: 120 * row.width }}
             viewport={{ once: true }}
@@ -42,11 +42,11 @@ const SchoolErpVisual = () => {
           fill="var(--color-accent-2)"
           initial={{ x: 40, opacity: 0 }}
           animate={{ x: [40, 160], opacity: [0, 0.9, 0.9, 0] }}
-          transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 0.8, delay: 1.3, ease: 'easeInOut' }}
+          transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 0.8, delay: 1.3, ease: "easeInOut" }}
         />
       )}
     </>
-  )
-}
+  );
+};
 
-export default SchoolErpVisual
+export default SchoolErpVisual;

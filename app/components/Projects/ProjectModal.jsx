@@ -1,32 +1,32 @@
 "use client";
 
-import React, { useEffect, useRef } from 'react'
-import { motion, AnimatePresence } from "motion/react"
+import React, { useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "motion/react";
 
 const ProjectModal = ({ project, onClose }) => {
-  const closeRef = useRef(null)
+  const closeRef = useRef(null);
 
   useEffect(() => {
-    if (!project) return
+    if (!project) return;
     const onKeydown = (e) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKeydown)
-    requestAnimationFrame(() => closeRef.current?.focus())
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeydown);
+    requestAnimationFrame(() => closeRef.current?.focus());
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener('keydown', onKeydown)
-      document.body.style.overflow = prevOverflow
-    }
-  }, [project, onClose])
+      window.removeEventListener("keydown", onKeydown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [project, onClose]);
 
   return (
     <AnimatePresence>
       {project && (
         <>
           <motion.div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[70]"
+            className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -40,40 +40,45 @@ const ProjectModal = ({ project, onClose }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-4 top-[8vh] bottom-[8vh] sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[38rem] max-w-[92vw] z-[71] glass-panel rounded-3xl overflow-y-auto"
+            className="glass-panel fixed inset-x-4 top-[8vh] bottom-[8vh] z-[71] max-w-[92vw] overflow-y-auto rounded-3xl sm:inset-x-auto sm:left-1/2 sm:w-[38rem] sm:-translate-x-1/2"
           >
-            <div className="sticky top-0 z-10 flex justify-end p-4 bg-bg/70 backdrop-blur-sm">
+            <div className="sticky top-0 z-10 flex justify-end bg-bg/70 p-4 backdrop-blur-sm">
               <button
                 ref={closeRef}
                 onClick={onClose}
                 aria-label="Close case study"
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:border-accent hover:text-accent transition-colors duration-300 cursor-pointer"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border transition-colors duration-300 hover:border-accent hover:text-accent"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                   <path d="m6.4 5-1.4 1.4 5.6 5.6-5.6 5.6L6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6 6.4 5Z" />
                 </svg>
               </button>
             </div>
 
-            <div className="px-7 sm:px-10 pb-10">
-              <h2 id="project-modal-title" className="text-3xl font-semibold tracking-tight mb-4">
+            <div className="px-7 pb-10 sm:px-10">
+              <h2 id="project-modal-title" className="mb-4 text-3xl font-semibold tracking-tight">
                 {project?.name}
               </h2>
-              <p className="text-fg-muted leading-relaxed mb-6">{project?.context}</p>
+              <p className="mb-6 leading-relaxed text-fg-muted">{project?.context}</p>
 
-              <h3 className="text-xs font-mono uppercase tracking-[0.15em] text-fg-muted mb-3">Architecture highlights</h3>
-              <div className="flex flex-wrap gap-2 mb-6">
+              <h3 className="mb-3 font-mono text-xs tracking-[0.15em] text-fg-muted uppercase">
+                Architecture highlights
+              </h3>
+              <div className="mb-6 flex flex-wrap gap-2">
                 {project?.highlights.map((h) => (
-                  <span key={h} className="text-xs px-3 py-1.5 rounded-full bg-accent-soft text-accent">
+                  <span key={h} className="rounded-full bg-accent-soft px-3 py-1.5 text-xs text-accent">
                     {h}
                   </span>
                 ))}
               </div>
 
-              <h3 className="text-xs font-mono uppercase tracking-[0.15em] text-fg-muted mb-3">Stack</h3>
+              <h3 className="mb-3 font-mono text-xs tracking-[0.15em] text-fg-muted uppercase">Stack</h3>
               <div className="flex flex-wrap gap-2">
                 {project?.stack.map((s) => (
-                  <span key={s} className="text-xs font-mono px-3 py-1.5 rounded-full border border-border text-fg-muted">
+                  <span
+                    key={s}
+                    className="rounded-full border border-border px-3 py-1.5 font-mono text-xs text-fg-muted"
+                  >
                     {s}
                   </span>
                 ))}
@@ -83,7 +88,7 @@ const ProjectModal = ({ project, onClose }) => {
         </>
       )}
     </AnimatePresence>
-  )
-}
+  );
+};
 
-export default ProjectModal
+export default ProjectModal;
