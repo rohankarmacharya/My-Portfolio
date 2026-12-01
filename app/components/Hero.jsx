@@ -39,7 +39,7 @@ const Hero = () => {
     >
       <AuroraBackground interactive />
 
-      {/* Floating tech badges — decorative, hidden from screen readers */}
+      {/* Floating tech badges: decorative, hidden from screen readers */}
       <div className="absolute inset-0 -z-10 hidden md:block" aria-hidden="true">
         {heroFloatingTags.map((tag, i) => {
           const pos = FLOAT_POSITIONS[i % FLOAT_POSITIONS.length];

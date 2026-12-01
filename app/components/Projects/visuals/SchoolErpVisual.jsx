@@ -4,7 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 // Installment bars fill in on reveal, then a recurring scan sweeps across the
-// ledger — an unmistakable, continuous "still checking installments" motion.
+// ledger: an unmistakable, continuous "still checking installments" motion.
 const SchoolErpVisual = () => {
   const reduce = useReducedMotion();
   const rows = [

@@ -22,7 +22,7 @@ import {
   SiLangchain,
 } from "react-icons/si";
 
-// Rotating hero descriptor lines — each one is a real, specific claim, not a buzzword.
+// Rotating hero descriptor lines: each one is a real, specific claim, not a buzzword.
 export const heroLines = [
   "Building resilient APIs.",
   "Designing clean architectures.",
@@ -30,7 +30,7 @@ export const heroLines = [
   "Exploring AI-native backends.",
 ];
 
-// Floating background chips in the hero — kept short, mono-styled.
+// Floating background chips in the hero: kept short, mono-styled.
 export const heroFloatingTags = [
   "Go",
   "Node.js",
@@ -47,17 +47,17 @@ export const philosophyPrinciples = [
   {
     title: "Clean Architecture first",
     description:
-      "Domain logic stays independent of frameworks and delivery mechanisms — services, handlers, and data access are separated so systems stay testable as they grow.",
+      "Domain logic stays independent of frameworks and delivery mechanisms: services, handlers, and data access are separated so systems stay testable as they grow.",
   },
   {
     title: "APIs are contracts",
     description:
-      "Every endpoint is documented and versioned like a promise to whoever consumes it — REST API design and Swagger specs come before implementation, not after.",
+      "Every endpoint is documented and versioned like a promise to whoever consumes it. REST API design and Swagger specs come before implementation, not after.",
   },
   {
     title: "Security isn't optional",
     description:
-      "Authentication, RBAC, and 2FA are load-bearing parts of the architecture, not bolted-on middleware — access control is designed in from the first schema.",
+      "Authentication, RBAC, and 2FA are load-bearing parts of the architecture, not bolted-on middleware. Access control is designed in from the first schema.",
   },
   {
     title: "Design for scale",
@@ -131,7 +131,7 @@ export const techStack = [
   },
 ];
 
-// Derived, honest stats — every number below is directly countable from the
+// Derived, honest stats: every number below is directly countable from the
 // content in this file (stack items, projects, security mechanisms). None of
 // these are estimated years-of-experience or client counts.
 export const stats = [
@@ -142,10 +142,10 @@ export const stats = [
     label: "Technologies across the stack",
   },
   { value: 4, suffix: "", label: "Database engines" },
-  { value: 3, suffix: "", label: "Auth layers — JWT, RBAC, 2FA" },
+  { value: 3, suffix: "", label: "Auth layers: JWT, RBAC, 2FA" },
 ];
 
-// Flagship case-study projects — no outbound links (proprietary/client work).
+// Flagship case-study projects: no outbound links (proprietary/client work).
 export const projects = [
   {
     slug: "grc-platform",
@@ -153,7 +153,7 @@ export const projects = [
     thesis:
       "An enterprise Governance, Risk & Compliance platform for organizations that can't afford ambiguity in who can see or change what.",
     context:
-      "Built to help enterprise teams manage compliance frameworks, audits, and risk workflows in one place. The hard part isn't the CRUD — it's making sure every action is attributable, every permission is scoped correctly, and the system holds up under audit scrutiny. Clean Architecture keeps the domain rules (who can approve what, how frameworks map to controls) independent of the delivery layer, so the platform can grow new compliance modules without rewriting the core.",
+      "Built to help enterprise teams manage compliance frameworks, audits, and risk workflows in one place. The hard part isn't the CRUD. It's making sure every action is attributable, every permission is scoped correctly, and the system holds up under audit scrutiny. Clean Architecture keeps the domain rules (who can approve what, how frameworks map to controls) independent of the delivery layer, so the platform can grow new compliance modules without rewriting the core.",
     highlights: [
       "Clean Architecture",
       "RBAC",
@@ -173,7 +173,7 @@ export const projects = [
     thesis:
       "A school administration backend that turns student records, fees, and installment plans into one coherent system instead of three disconnected spreadsheets.",
     context:
-      "Covers student management and fee management end to end, including installment scheduling — the part that usually breaks when a family pays late or partially. It integrates with Tigg for accounting, so a fee payment inside the ERP reflects correctly in the school's books without manual reconciliation.",
+      "Covers student management and fee management end to end, including installment scheduling, the part that usually breaks when a family pays late or partially. It integrates with Tigg for accounting, so a fee payment inside the ERP reflects correctly in the school's books without manual reconciliation.",
     highlights: [
       "Student management",
       "Fee management",
@@ -188,7 +188,7 @@ export const projects = [
     slug: "tigg-sdk",
     name: "Tigg SDK Integration",
     thesis:
-      "An integration layer over Tigg's accounting APIs — contacts, journals, and accounts — so other systems can post financial data without touching accounting internals directly.",
+      "An integration layer over Tigg's accounting APIs (contacts, journals, and accounts) so other systems can post financial data without touching accounting internals directly.",
     context:
       "Wraps Tigg's accounting primitives (contacts, journal entries, chart of accounts) behind a consistent interface, used by the School ERP and other internal systems to keep financial records in sync. The goal was a boundary clean enough that consuming systems never need to know how Tigg models a transaction internally.",
     highlights: ["Accounting APIs", "Contacts", "Journals", "Accounts", "Financial data sync"],
@@ -199,7 +199,7 @@ export const projects = [
     slug: "rbcommerce",
     name: "RBCommerce",
     thesis:
-      "A backend API for an e-commerce platform — products, orders, and inventory, built to stay predictable as catalog size and order volume grow.",
+      "A backend API for an e-commerce platform: products, orders, and inventory, built to stay predictable as catalog size and order volume grow.",
     context:
       "Handles the core commerce data model and the request paths that matter most under load: browsing, checkout, and order state changes. Authentication and clear API boundaries keep the storefront and admin surfaces working against the same reliable contract.",
     highlights: ["Product catalog", "Order management", "Inventory", "Authentication", "REST API design"],
@@ -212,14 +212,14 @@ export const projects = [
     thesis:
       "A backend for a content and knowledge-sharing platform, built around clear content models and straightforward API access for the client apps that consume it.",
     context:
-      "Focused on structuring and serving content reliably — the unglamorous but essential work of getting data modeling, retrieval, and API boundaries right so the frontend never has to work around the backend.",
+      "Focused on structuring and serving content reliably, the unglamorous but essential work of getting data modeling, retrieval, and API boundaries right so the frontend never has to work around the backend.",
     highlights: ["Content modeling", "REST APIs", "Authentication"],
     stack: ["Node.js", "TypeScript", "MongoDB"],
     visual: "aatmaveda",
   },
 ];
 
-// Node-graph annotations for the Architecture Mindset section — a stylised
+// Node-graph annotations for the Architecture Mindset section: a stylized
 // request lifecycle through a typical system here.
 export const architectureNodes = [
   { id: "client", label: "Client", sub: "Web / mobile" },
@@ -238,30 +238,30 @@ export const architectureEdges = [
   ["service", "db"],
 ];
 
-// AI & LLM section — grounded in the real GRC Platform "AI-powered guidelines" feature.
+// AI & LLM section: grounded in the real GRC Platform "AI-powered guidelines" feature.
 export const aiExperience = {
   intro:
-    "The GRC Platform's guideline engine uses the Gemini API and LangChain to help teams turn raw compliance requirements into structured, actionable guidance — the backend equivalent of a well-organized filing system that also happens to read the filings for you.",
+    "The GRC Platform's guideline engine uses the Gemini API and LangChain to help teams turn raw compliance requirements into structured, actionable guidance, the backend equivalent of a well-organized filing system that also happens to read the filings for you.",
   points: [
     { label: "Gemini API", description: "Structured generation for compliance guideline drafting" },
     { label: "LangChain", description: "Chaining prompts and context for multi-step AI workflows" },
-    { label: "LLMs", description: "Treated as a service dependency — versioned, tested, monitored" },
+    { label: "LLMs", description: "Treated as a service dependency: versioned, tested, monitored" },
   ],
 };
 
-// Engineering Journey — only real, confirmed facts. No invented job titles or dates.
+// Engineering Journey: only real, confirmed facts. No invented job titles or dates.
 export const journey = [
   {
     stage: "Foundations",
     title: "BSc. Computer Science & Information Technology",
     detail:
-      "Nagarjuna College of Information Technology (NCIT), Lalitpur — expected graduation February 2026.",
+      "Nagarjuna College of Information Technology (NCIT), Lalitpur. Expected graduation February 2026.",
   },
   {
     stage: "Building",
     title: "From frontend projects to backend systems",
     detail:
-      "Moved from React/Next.js class projects toward backend-first work — clean architecture, RBAC, and multi-service systems like the GRC Platform and School ERP.",
+      "Moved from React/Next.js class projects toward backend-first work: clean architecture, RBAC, and multi-service systems like the GRC Platform and School ERP.",
   },
   {
     stage: "Now",
@@ -271,14 +271,14 @@ export const journey = [
   },
 ];
 
-// Personal projects — built independently, distinct from the client/company
+// Personal projects: built independently, distinct from the client/company
 // case studies above: real public repos, so these link out directly.
 export const personalProjects = [
   {
     slug: "bodhya-react",
     title: "Bodhya",
     description:
-      "An e-commerce storefront for Bodhya, my self-owned apparel brand — product browsing, cart, and checkout.",
+      "An e-commerce storefront for Bodhya, my self-owned apparel brand: product browsing, cart, and checkout.",
     stack: ["React"],
     link: "https://github.com/rohankarmacharya/Bodhya-React",
     visual: "bodhya",
@@ -305,14 +305,14 @@ export const personalProjects = [
     slug: "digital-yatra-nepal",
     title: "Digital Yatra Nepal",
     description:
-      "A tourism companion for Nepal — destinations, recommendations, travel news, and passport/portal info for visitors.",
+      "A tourism companion for Nepal: destinations, recommendations, travel news, and passport/portal info for visitors.",
     stack: ["TypeScript", "React"],
     link: "https://github.com/rohankarmacharya/Digital-Yatra-Nepal",
     visual: "yatra",
   },
 ];
 
-// "Off the clock" — personality expressed visually/quietly, not as paragraphs.
+// "Off the clock": personality expressed visually/quietly, not as paragraphs.
 export const personalityItems = [
   {
     key: "music",
@@ -327,7 +327,7 @@ export const personalityItems = [
   {
     key: "fragrance",
     label: "Fragrances",
-    caption: "Same instinct as API design — composition, balance, restraint.",
+    caption: "Same instinct as API design: composition, balance, restraint.",
   },
 ];
 

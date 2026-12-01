@@ -1,4 +1,4 @@
-# Portfolio — local commands
+# Portfolio: local commands
 #
 # One entry point for everything you run by hand. Run `make` on its own for the list.
 #

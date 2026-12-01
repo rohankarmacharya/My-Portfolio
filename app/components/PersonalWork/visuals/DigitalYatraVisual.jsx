@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-// Himalayan skyline with a pinned destination and a travelling route below —
+// Himalayan skyline with a pinned destination and a traveling route below:
 // tourism/discovery for Nepal, made literal instead of an abstract map.
 const STOPS = [
   { x: 26, y: 120 },

@@ -53,7 +53,7 @@ const Footer = () => {
   const isDark = useIsDarkMode();
 
   useEffect(() => {
-    // Hey, fellow curious dev — thanks for opening devtools.
+    // Hey, fellow curious dev, thanks for opening devtools.
     console.log(
       "%cLooking for the architecture, not just the paint job? Good instinct.",
       "color:#8b7bff;font-family:monospace;font-size:12px;",

@@ -1,4 +1,4 @@
-# Portfolio — conventions
+# Portfolio: conventions
 
 Single-page Next.js 16 (App Router) portfolio. React 19, Tailwind CSS v4, `motion`, TypeScript (strict).
 Conventions are adapted from the SBR Success frontend, translated from a monorepo to a single app, with that repo's inconsistencies resolved (see "Deliberate differences from SBR Success" at the end).
@@ -14,20 +14,27 @@ These override everything else in this file. The sections below give the detail 
 1. **SBR Success is read-only.** The repo at `~/Documents/sbr-stats-monorepo` is a reference only. Never write, edit, create or delete anything there, and never run anything in it: no `git`, `npm`, `make`, scripts, tests or builds, not even read-only commands. Only read its files.
 2. **TypeScript only, no `any`.** Every new file is `.ts` or `.tsx`, and every `.js`/`.jsx` file you touch is converted. The type `any` is never allowed: not written, not cast to, not hidden behind `eslint-disable`. See [TypeScript](#typescript).
 3. **American English everywhere:** UI copy, `aria-label`/`alt` text, code identifiers, comments, docs and commit messages. Examples: color, behavior, center, optimize, organization, favorite, traveling, gray. Keep the accent in "résumé" in user-facing copy. Write `resume` in file names and identifiers.
-4. **Consistency at every level.**
+4. **No em dashes, anywhere.** Never use the em dash character (U+2014) in code, comments, UI copy, metadata, docs, Markdown, commit messages or replies. Rewrite the sentence instead:
+   - a colon introduces an explanation or a list (`Floating tech badges: decorative, hidden from screen readers`);
+   - a comma or parentheses set off an aside;
+   - a period splits two thoughts into two sentences;
+   - page titles use a pipe (`Name | Role`);
+   - an empty table cell says `n/a` or `none`.
+     A hyphen is fine inside compound words (`load-bearing`), and an en dash is only for numeric ranges (`24–48 hours`).
+5. **Consistency at every level.**
    - Repo: the same folder layout, naming, export style, file shape and patterns everywhere.
    - UI: the same tokens, type scale, spacing, radii, motion and interaction states everywhere.
    - When an existing pattern already solves the problem, follow it, even if you'd do it differently.
    - If a pattern itself is wrong, raise it and change every instance together. Never fork a one-off.
-5. **No redundancy.**
+6. **No redundancy.**
    - Each piece of logic, markup pattern, copy string, constant and type is defined once and reused.
    - Before writing anything, search for an existing implementation.
    - Duplicates found while working get reported, not copied.
-6. **Use shared components.**
+7. **Use shared components.**
    - Build UI from `ui/` primitives and `shared/` composites. Check the [registry](#shared-components-and-primitives-registry) first.
    - If nothing fits, extend an existing component with a variant or prop.
    - Create a new shared component only when a pattern is used in 2+ places (the 2+ rule), and add it to the registry.
-7. **UI follows the component layers.** Every piece of UI lives in its layer: `ui/` → `shared/` → `modules/<feature>/` → `app/`. Each layer imports only from the layers below it. Modules compose primitives and composites instead of re-styling raw elements that a primitive already covers (no hand-built buttons, cards, badges or overlays). See [Component layers](#component-layers).
+8. **UI follows the component layers.** Every piece of UI lives in its layer: `ui/` → `shared/` → `modules/<feature>/` → `app/`. Each layer imports only from the layers below it. Modules compose primitives and composites instead of re-styling raw elements that a primitive already covers (no hand-built buttons, cards, badges or overlays). See [Component layers](#component-layers).
 
 There is no API or database layer in this repo, so there are no rules for them.
 
@@ -98,8 +105,8 @@ Path alias: `@/*` → `./src/*`. Always import through `@/`. Parent-relative imp
 | Primitive                              | `components/ui/`                | `lib/`, `types/`, third-party                                                     | `shared/`, `modules/`, `content/`, `hooks/` that read app state                              |
 | Shared composite                       | `components/shared/`            | `ui/`, `lib/`, `hooks/`, `types/`                                                 | `modules/`, `content/` (except `site.ts` / `sections.ts`, for components like `SocialLinks`) |
 | Module (feature)                       | `components/modules/<feature>/` | `ui/`, `shared/`, `lib/`, `hooks/`, `content/`, `types/`, files in its own folder | another module's folder                                                                      |
-| Route                                  | `app/`                          | everything                                                                        | —                                                                                            |
-| `lib/`, `hooks/`, `content/`, `types/` | —                               | each other and third-party                                                        | `components/`                                                                                |
+| Route                                  | `app/`                          | everything                                                                        | none                                                                                         |
+| `lib/`, `hooks/`, `content/`, `types/` | n/a                             | each other and third-party                                                        | `components/`                                                                                |
 
 ESLint enforces these boundaries. If you need something from another module, it belongs in `shared/` (or `ui/`). Move it there. Don't import across modules.
 

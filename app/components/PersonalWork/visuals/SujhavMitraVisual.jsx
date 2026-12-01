@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-// Rated history -> matching engine -> ranked, scored recommendations — a
+// Rated history -> matching engine -> ranked, scored recommendations: a
 // literal, continuously-alive recommendation-system pipeline.
 const HISTORY = [{ y: 32 }, { y: 60 }, { y: 88 }];
 

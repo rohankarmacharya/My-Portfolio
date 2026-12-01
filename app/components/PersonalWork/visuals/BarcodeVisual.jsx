@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-// A barcode pattern with a scanning laser sweep and a decode confirmation —
+// A barcode pattern with a scanning laser sweep and a decode confirmation:
 // literal, since the whole point of this project is reading codes.
 const BAR_WIDTHS = [3, 1, 2, 1, 4, 2, 1, 3, 2, 1, 1, 4, 2, 3, 1, 2];
 

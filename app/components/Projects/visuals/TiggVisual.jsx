@@ -3,8 +3,8 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-// Three accounting primitives (Contacts / Journals / Accounts) in sync — a
-// travelling pulse along the triangle stands in for the SDK keeping them consistent.
+// Three accounting primitives (Contacts / Journals / Accounts) in sync: a
+// traveling pulse along the triangle stands in for the SDK keeping them consistent.
 const NODES = [
   { id: "contacts", x: 60, y: 108, label: "Contacts" },
   { id: "journals", x: 100, y: 42, label: "Journals" },

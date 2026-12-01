@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 
 /**
- * Shared ambient signature background — layered blurred aurora blobs.
+ * Shared ambient signature background: layered blurred aurora blobs.
  * Pure transform/opacity animation (no canvas/particles) so it stays cheap.
  * When `interactive`, a soft glow tracks the pointer via a CSS variable,
  * updated through rAF so it never fires on every raw mousemove event.

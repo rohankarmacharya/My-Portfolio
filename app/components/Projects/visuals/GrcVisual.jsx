@@ -4,7 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 // Shield with a recurring verification sweep and an orbiting ring of audit-log
-// ticks — governance/compliance/RBAC, abstracted, unmistakably in motion.
+// ticks: governance/compliance/RBAC, abstracted, unmistakably in motion.
 const GrcVisual = () => {
   const reduce = useReducedMotion();
   const ticks = [0, 90, 180, 270];

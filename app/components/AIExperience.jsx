@@ -66,7 +66,7 @@ const AIExperience = () => {
                   {Icon && <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />}
                   <span className="text-sm">
                     <span className="font-medium">{point.label}</span>
-                    <span className="text-fg-muted"> — {point.description}</span>
+                    <span className="text-fg-muted">: {point.description}</span>
                   </span>
                 </motion.li>
               );

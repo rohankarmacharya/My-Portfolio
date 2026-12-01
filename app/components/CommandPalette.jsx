@@ -25,7 +25,7 @@ const downloadResume = () => {
 };
 
 // Mounted only while the palette is open, so query/activeIndex always start
-// fresh on each open — no reset-on-prop-change effect needed.
+// fresh on each open: no reset-on-prop-change effect needed.
 const PaletteDialog = ({ onClose }) => {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);

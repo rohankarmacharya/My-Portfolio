@@ -41,7 +41,7 @@ const ProjectsSection = () => {
         variants={fadeUp}
         className="mx-auto mt-5 mb-6 max-w-2xl text-center text-fg-muted"
       >
-        Five backend systems, from compliance platforms to accounting integrations — presented as case studies
+        Five backend systems, from compliance platforms to accounting integrations, presented as case studies
         since this is proprietary/client work.
       </motion.p>
 

@@ -51,7 +51,7 @@ const About = () => {
             variants={stagger(0.08)}
             className="flex max-w-2xl flex-col gap-3 text-lg leading-relaxed text-fg-muted"
           >
-            <motion.p variants={fadeUp}>I design the parts users never see—but always depend on.</motion.p>
+            <motion.p variants={fadeUp}>I design the parts users never see, but always depend on.</motion.p>
             <motion.p variants={fadeUp}>
               Most people experience software through beautiful interfaces.
             </motion.p>
@@ -63,11 +63,11 @@ const About = () => {
             </motion.p>
             <motion.p variants={fadeUp}>
               Over the past few years I&apos;ve been building enterprise applications, architecting backend
-              services, and continuously refining how software should be designed—not just to work today, but
+              services, and continuously refining how software should be designed, not just to work today, but
               to remain understandable months and years later.
             </motion.p>
             <motion.p variants={fadeUp}>
-              I believe the best backend is one nobody notices—because everything simply works.
+              I believe the best backend is one nobody notices, because everything simply works.
             </motion.p>
           </motion.div>
 

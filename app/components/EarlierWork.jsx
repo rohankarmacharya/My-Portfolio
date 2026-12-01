@@ -45,7 +45,7 @@ const EarlierWork = () => {
         variants={fadeUp}
         className="mx-auto mb-12 max-w-xl text-center text-sm text-fg-muted"
       >
-        Unlike the case studies above, these were built on my own time and are public — the links go straight
+        Unlike the case studies above, these were built on my own time and are public: the links go straight
         to the repos.
       </motion.p>
 

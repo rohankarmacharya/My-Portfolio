@@ -71,7 +71,7 @@ body {
   background: var(--color-fg-muted);
 }
 
-/* Glass surface used throughout — panels, cards, nav, modal */
+/* Glass surface used throughout: panels, cards, nav, modal */
 .glass-panel {
   background-color: var(--color-glass);
   backdrop-filter: blur(20px) saturate(140%);

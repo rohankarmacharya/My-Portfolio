@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-// A hanger over a browsed product rail with a cart pulse — an apparel
+// A hanger over a browsed product rail with a cart pulse: an apparel
 // e-commerce storefront, abstracted.
 const PRODUCTS = [{ x: 34 }, { x: 84 }, { x: 134 }];
 

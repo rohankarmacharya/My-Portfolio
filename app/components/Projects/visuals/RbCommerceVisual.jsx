@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-// Catalog -> cart -> order flow — commerce request path, abstracted.
+// Catalog -> cart -> order flow: commerce request path, abstracted.
 const STOPS = [
   { x: 40, y: 75, label: "Catalog" },
   { x: 100, y: 75, label: "Cart" },

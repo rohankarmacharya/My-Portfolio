@@ -46,7 +46,7 @@ const ArchitectureMindset = () => {
         variants={fadeUp}
         className="mx-auto mt-5 mb-16 max-w-xl text-center text-fg-muted"
       >
-        The same shape shows up across every system above — a gateway, an auth layer that actually enforces
+        The same shape shows up across every system above: a gateway, an auth layer that actually enforces
         something, a service boundary, and a data layer that doesn&apos;t get hit more than it needs to.
       </motion.p>
 
