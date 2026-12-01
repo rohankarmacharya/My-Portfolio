@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import dynamic from "next/dynamic";
 import { motion } from "motion/react";
-import { fadeUp, viewport } from "@/lib/motion/variants";
+import dynamic from "next/dynamic";
+import React, { useState } from "react";
+
 import { projects } from "@/content/portfolio-data";
+import { fadeUp, viewport } from "@/lib/motion/variants";
 import type { Project } from "@/types/content";
+
 import ProjectCard from "./project-card";
 
 const ProjectModal = dynamic(() => import("./project-modal"), { ssr: false });

@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import { assets } from "@/assets/assets";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { fadeUp, stagger, blurIn, EASE } from "@/lib/motion/variants";
+import Image from "next/image";
+import React, { useEffect, useState } from "react";
+
+import { assets } from "@/assets/assets";
 import AuroraBackground from "@/components/shared/aurora-background";
 import MagneticButton from "@/components/shared/motion/magnetic-button";
 import { heroLines, heroFloatingTags } from "@/content/portfolio-data";
+import { fadeUp, stagger, blurIn, EASE } from "@/lib/motion/variants";
 
 const FLOAT_POSITIONS = [
   { top: "14%", left: "6%", delay: 0 },

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import React, { useEffect, useRef } from "react";
+
 import type { Project } from "@/types/content";
 
 export type ProjectModalProps = {

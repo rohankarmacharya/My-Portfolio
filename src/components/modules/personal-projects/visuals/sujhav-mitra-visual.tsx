@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // Rated history -> matching engine -> ranked, scored recommendations: a
 // literal, continuously-alive recommendation-system pipeline.

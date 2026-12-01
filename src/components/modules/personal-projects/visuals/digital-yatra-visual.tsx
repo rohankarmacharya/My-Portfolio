@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // Himalayan skyline with a pinned destination and a traveling route below:
 // tourism/discovery for Nepal, made literal instead of an abstract map.

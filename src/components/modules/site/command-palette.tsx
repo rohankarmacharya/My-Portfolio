@@ -1,8 +1,9 @@
 "use client";
 
+import { motion, AnimatePresence } from "motion/react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, KeyboardEvent as ReactKeyboardEvent } from "react";
-import { motion, AnimatePresence } from "motion/react";
+
 import { commandActions } from "@/content/portfolio-data";
 import type { CommandAction } from "@/types/content";
 

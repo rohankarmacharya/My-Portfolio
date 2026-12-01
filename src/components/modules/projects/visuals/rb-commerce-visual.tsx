@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // Catalog -> cart -> order flow: commerce request path, abstracted.
 const CATALOG = { x: 40, y: 75, label: "Catalog" };

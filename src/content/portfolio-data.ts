@@ -21,6 +21,7 @@ import {
   SiGooglegemini,
   SiLangchain,
 } from "react-icons/si";
+
 import type {
   AiExperience,
   ArchitectureEdge,

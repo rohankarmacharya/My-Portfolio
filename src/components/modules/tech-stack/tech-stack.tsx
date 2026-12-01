@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { fadeUp, scaleIn, stagger, viewport } from "@/lib/motion/variants";
+import React, { useEffect, useRef, useState } from "react";
+
 import { techStack, stats } from "@/content/portfolio-data";
+import { fadeUp, scaleIn, stagger, viewport } from "@/lib/motion/variants";
 import type { TechItem } from "@/types/content";
 
 type AnimatedCounterProps = { value: number; suffix?: string };

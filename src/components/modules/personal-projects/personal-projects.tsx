@@ -1,12 +1,13 @@
-import React from "react";
 import { motion } from "motion/react";
-import { fadeUp, stagger, viewport } from "@/lib/motion/variants";
-import { personalProjects } from "@/content/portfolio-data";
-import VisualFrame from "@/components/shared/visual-frame";
-import BodhyaVisual from "@/components/modules/personal-projects/visuals/bodhya-visual";
-import SujhavMitraVisual from "@/components/modules/personal-projects/visuals/sujhav-mitra-visual";
+import React from "react";
+
 import BarcodeVisual from "@/components/modules/personal-projects/visuals/barcode-visual";
+import BodhyaVisual from "@/components/modules/personal-projects/visuals/bodhya-visual";
 import DigitalYatraVisual from "@/components/modules/personal-projects/visuals/digital-yatra-visual";
+import SujhavMitraVisual from "@/components/modules/personal-projects/visuals/sujhav-mitra-visual";
+import VisualFrame from "@/components/shared/visual-frame";
+import { personalProjects } from "@/content/portfolio-data";
+import { fadeUp, stagger, viewport } from "@/lib/motion/variants";
 
 const VISUALS = {
   bodhya: BodhyaVisual,

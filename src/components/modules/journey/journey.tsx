@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
 import { motion } from "motion/react";
-import { fadeUp, drawPath, stagger, viewport } from "@/lib/motion/variants";
+import React from "react";
+
 import { journey } from "@/content/portfolio-data";
+import { fadeUp, drawPath, stagger, viewport } from "@/lib/motion/variants";
 
 const Journey = () => {
   return (

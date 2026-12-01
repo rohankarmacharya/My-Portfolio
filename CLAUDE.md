@@ -5,7 +5,7 @@ Conventions are adapted from the SBR Success frontend, translated from a monorep
 
 > **Migration status:** the repo is being migrated to these conventions step by step. Code that hasn't been migrated yet may not follow them. Every new file and every file you touch must follow them. Don't migrate files you have no other reason to touch.
 >
-> **Done so far:** all source is TypeScript (strict, no `any`); everything lives under `src/`; files are layered into `components/shared`, `components/modules/<feature>`, `content/`, `hooks/`, `lib/` and `types/` with kebab-case names. **Not done yet:** `components/ui` primitives and the shared components from the registry (most are still duplicated inline), splitting `content/portfolio-data.ts` into per-module files and moving inline copy into it, `import/order` and boundary lint rules, and the server/client split of `page.tsx`.
+> **Done so far:** all source is TypeScript (strict, no `any`); everything lives under `src/`; files are layered into `components/shared`, `components/modules/<feature>`, `content/`, `hooks/`, `lib/` and `types/` with kebab-case names; import order, the no-`../` rule and the layer boundaries are enforced by ESLint. **Not done yet:** `components/ui` primitives and the shared components from the registry (most are still duplicated inline), splitting `content/portfolio-data.ts` into per-module files and moving inline copy into it, and the server/client split of `page.tsx`.
 
 This Next.js version may differ from your training data. Before using a Next API you're unsure of, read the matching guide in `node_modules/next/dist/docs/`.
 
@@ -106,7 +106,7 @@ Path alias: `@/*` → `./src/*`. Always import through `@/`. Parent-relative imp
 
 | Layer                                  | Lives in                        | May import                                                                                              | Must not import                                                                                         |
 | -------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Primitive                              | `components/ui/`                | `lib/`, `types/`, third-party                                                                           | `components/shared/`, `components/modules/`, `content/`, `hooks/` that read app state                   |
+| Primitive                              | `components/ui/`                | `lib/`, `types/`, third-party                                                                           | `components/shared/`, `components/modules/`, `content/`, `hooks/`                                       |
 | Shared composite                       | `components/shared/`            | `components/ui/`, `lib/`, `hooks/`, `types/`                                                            | `components/modules/`, `content/` (except `site.ts` / `sections.ts`, for components like `SocialLinks`) |
 | Module (feature)                       | `components/modules/<feature>/` | `components/ui/`, `components/shared/`, `lib/`, `hooks/`, `content/`, `types/`, files in its own folder | another module's folder                                                                                 |
 | Route                                  | `app/`                          | everything                                                                                              | none                                                                                                    |
@@ -299,8 +299,8 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
   - `@typescript-eslint/no-explicit-any`: error
   - `@typescript-eslint/no-unused-vars` with `ignoreRestSiblings` (so `const { as, ...rest } = props` is allowed)
   - `@typescript-eslint/consistent-type-imports`, `consistent-type-assertions` (`as const` only), `no-non-null-assertion`
-  - `import/order`: groups builtin → external → internal (`@/`) → sibling, a blank line between groups, alphabetized; `import type` statements last
-  - `no-restricted-imports`: no `../`, plus the layer boundaries in the table above
+  - `import/order`: groups builtin → external → internal (`@/`) → sibling, a blank line between groups, alphabetized. An `import type` sits next to the other imports from the same module. `make lint-fix` sorts them.
+  - `no-restricted-imports`: no `../`, plus the layer boundaries in the table above (ui, shared, each module, and lib/hooks/content/types). The per-module rule reads the folders under `components/modules/`, so a new module is covered automatically. Each layer block repeats the `../` ban, because a later block replaces an earlier one in flat config; keep that when you edit `eslint.config.mjs`.
 - **Prettier** with `prettier-plugin-tailwindcss` (class sorting). Double quotes, semicolons, 2-space indent, `printWidth` 110. Don't hand-format; run `make format`.
 - **Commits and hooks**: husky + commitlint enforce the commit message rules, and a pre-push build. One logical change per commit. The owner makes the commits. See "Git workflow".
 

@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // Stacked content documents converging into a single API boundary, abstracted.
 const AatmaVedaVisual = () => {

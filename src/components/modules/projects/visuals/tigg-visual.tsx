@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // Three accounting primitives (Contacts / Journals / Accounts) in sync: a
 // traveling pulse along the triangle stands in for the SDK keeping them consistent.

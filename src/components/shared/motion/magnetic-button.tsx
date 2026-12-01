@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useRef } from "react";
-import type { MouseEvent } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
 import type { HTMLMotionProps } from "motion/react";
+import React, { useRef } from "react";
+import type { MouseEvent } from "react";
 
 type MagneticOwnProps = {
   /** How far the element follows the cursor, as a fraction of the cursor's offset from center. */

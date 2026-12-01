@@ -1,13 +1,14 @@
 "use client";
 
+import { motion } from "motion/react";
+import Image from "next/image";
 import React from "react";
 import type { FormEvent } from "react";
-import Image from "next/image";
+
 import { assets } from "@/assets/assets";
-import { motion } from "motion/react";
-import { fadeUp, viewport } from "@/lib/motion/variants";
-import MagneticButton from "@/components/shared/motion/magnetic-button";
 import AuroraBackground from "@/components/shared/aurora-background";
+import MagneticButton from "@/components/shared/motion/magnetic-button";
+import { fadeUp, viewport } from "@/lib/motion/variants";
 
 const Contact = () => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {

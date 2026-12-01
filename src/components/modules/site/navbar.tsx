@@ -1,13 +1,15 @@
 "use client";
 
+import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+
 import { assets } from "@/assets/assets";
-import { motion, AnimatePresence } from "motion/react";
-import ThemeToggle from "./theme-toggle";
-import CommandPalette from "./command-palette";
 import MagneticButton from "@/components/shared/motion/magnetic-button";
 import useIsDarkMode from "@/hooks/use-is-dark-mode";
+
+import CommandPalette from "./command-palette";
+import ThemeToggle from "./theme-toggle";
 
 const NAV_LINKS = [
   { id: "top", label: "Home" },

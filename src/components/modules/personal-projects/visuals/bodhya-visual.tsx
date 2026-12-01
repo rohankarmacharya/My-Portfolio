@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // A hanger over a browsed product rail with a cart pulse: an apparel
 // e-commerce storefront, abstracted.

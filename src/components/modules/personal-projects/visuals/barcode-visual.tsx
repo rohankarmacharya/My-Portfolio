@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // A barcode pattern with a scanning laser sweep and a decode confirmation:
 // literal, since the whole point of this project is reading codes.

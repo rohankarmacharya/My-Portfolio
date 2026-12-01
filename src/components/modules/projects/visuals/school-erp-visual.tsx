@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // Installment bars fill in on reveal, then a recurring scan sweeps across the
 // ledger: an unmistakable, continuous "still checking installments" motion.

@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import React from "react";
 
 // Shield with a recurring verification sweep and an orbiting ring of audit-log
 // ticks: governance/compliance/RBAC, abstracted, unmistakably in motion.

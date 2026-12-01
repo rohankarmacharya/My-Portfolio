@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Outfit, JetBrains_Mono } from "next/font/google";
-import type { ReactNode } from "react";
 import Script from "next/script";
+import type { ReactNode } from "react";
+
 import "./globals.css";
 
 const outfit = Outfit({
