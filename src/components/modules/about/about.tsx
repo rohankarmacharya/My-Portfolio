@@ -43,36 +43,27 @@ const About = () => {
 
         {/* Right Content */}
         <motion.div variants={stagger(0.12)} className="flex flex-1 flex-col gap-8">
-          <motion.div
-            variants={stagger(0.08)}
-            className="flex max-w-2xl flex-col gap-3 text-lg leading-relaxed text-fg-muted"
-          >
-            <motion.p variants={fadeUp}>I design the parts users never see, but always depend on.</motion.p>
-            <motion.p variants={fadeUp}>
-              Most people experience software through beautiful interfaces.
-            </motion.p>
-            <motion.p variants={fadeUp}>I enjoy building everything beneath them.</motion.p>
-            <motion.p variants={fadeUp}>
-              From authentication and permissions to scalable APIs, background workers, database design, and
-              AI integrations, I focus on the infrastructure that keeps products fast, secure, and dependable
-              in production.
-            </motion.p>
-            <motion.p variants={fadeUp}>
-              Over the past few years I&apos;ve been building enterprise applications, architecting backend
-              services, and continuously refining how software should be designed, not just to work today, but
-              to remain understandable months and years later.
-            </motion.p>
-            <motion.p variants={fadeUp}>
-              I believe the best backend is one nobody notices, because everything simply works.
-            </motion.p>
-          </motion.div>
-
           <motion.p
             variants={fadeUp}
             className="max-w-xl border-l-2 border-accent pl-5 text-2xl leading-snug font-medium text-fg sm:text-[28px]"
           >
             Every system I build should survive an audit, not just a demo.
           </motion.p>
+
+          <motion.div
+            variants={stagger(0.08)}
+            className="flex max-w-2xl flex-col gap-3 text-lg leading-relaxed text-fg-muted"
+          >
+            <motion.p variants={fadeUp}>
+              From authentication and permissions to APIs, background workers, database design and AI
+              integrations, I build the infrastructure that keeps products fast, secure and dependable in
+              production.
+            </motion.p>
+            <motion.p variants={fadeUp}>
+              Over the past few years I&apos;ve built enterprise applications and backend services designed to
+              work today and still make sense years from now.
+            </motion.p>
+          </motion.div>
 
           <motion.ul variants={stagger(0.08)} className="flex max-w-xl flex-col gap-3">
             {[
