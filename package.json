@@ -15,11 +15,13 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "clsx": "2.1.1",
     "motion": "^12.23.24",
     "next": "^16.2.10",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "react-icons": "^5.7.0"
+    "react-icons": "^5.7.0",
+    "tailwind-merge": "3.7.2"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
