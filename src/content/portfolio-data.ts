@@ -30,6 +30,7 @@ import type {
   ArchitectureNode,
   CommandAction,
   CommandActionHelpers,
+  HeroFloatingTag,
   JourneyStep,
   PersonalProject,
   PersonalityItem,
@@ -47,16 +48,20 @@ export const heroLines: string[] = [
   "Exploring AI-native backends.",
 ];
 
-// Floating background chips in the hero: kept short, mono-styled.
-export const heroFloatingTags: string[] = [
-  "TypeScript",
-  "NestJS",
-  "Node.js",
-  "PostgreSQL",
-  "Supabase",
-  "Docker",
-  "REST",
-  "RBAC",
+// Floating background chips in the hero: kept short, mono-styled, scattered in a ring around the
+// hero text. Each chip owns its slot, so adding, removing or reordering chips never moves another.
+// To add a chip, give it a slot on the ring with `y` at least 0.2 away from chips on the same side
+// at a similar `x`, and keep `x` within 0.1 of the edge unless `y` puts it above or below the text.
+// Set `isCore: false` on chips that can be dropped below 600px tall.
+export const heroFloatingTags: HeroFloatingTag[] = [
+  { name: "TypeScript", slot: { side: "left", x: 0.06, y: 0.14, delay: 0 }, isCore: true },
+  { name: "NestJS", slot: { side: "right", x: 0.09, y: 0.24, delay: 0.6 }, isCore: true },
+  { name: "Node.js", slot: { side: "left", x: 0.05, y: 0.66, delay: 1.1 }, isCore: true },
+  { name: "PostgreSQL", slot: { side: "right", x: 0.07, y: 0.76, delay: 0.3 }, isCore: true },
+  { name: "Supabase", slot: { side: "left", x: 0.03, y: 0.44, delay: 1.6 }, isCore: true },
+  { name: "Docker", slot: { side: "right", x: 0.24, y: 0.08, delay: 0.9 }, isCore: true },
+  { name: "REST", slot: { side: "right", x: 0.03, y: 0.52, delay: 1.3 }, isCore: false },
+  { name: "RBAC", slot: { side: "left", x: 0.2, y: 0.88, delay: 0.45 }, isCore: false },
 ];
 
 // "Technical Philosophy" principle cards in the About section.

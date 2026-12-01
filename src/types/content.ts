@@ -9,6 +9,18 @@ export type TechTier = { key: TechTierKey; label: string; items: TechItem[] };
 
 export type Stat = { value: number; suffix: string; label: string };
 
+export type HeroFloatingTag = {
+  name: string;
+  /**
+   * Ring position, from main's original layout. `side` and `x`: distance from that page edge, as a
+   * fraction of the hero width. `y`: 0 is just below the navbar, 1 is near the bottom of the hero.
+   * `delay`: seconds before this chip starts floating, so the chips don't bob in unison.
+   */
+  slot: { side: "left" | "right"; x: number; y: number; delay: number };
+  /** false: hidden on short viewports (under 600px tall), where the ring gets tight. */
+  isCore: boolean;
+};
+
 export type SectionLink = { id: string; label: string };
 
 export type PhilosophyPrinciple = { title: string; description: string };
