@@ -17,7 +17,7 @@ const toggleTheme = () => {
 
 const downloadResume = () => {
   const a = document.createElement('a')
-  a.href = '/CV(2).pdf'
+  a.href = '/resume/Rohan_Karmacharya_Resume.pdf'
   a.download = 'Rohan_Karmacharya_Resume.pdf'
   a.target = '_blank'
   a.rel = 'noopener noreferrer'

@@ -141,7 +141,7 @@ const Hero = () => {
 
           <MagneticButton
             as="a"
-            href="/CV(2).pdf"
+            href="/resume/Rohan_Karmacharya_Resume.pdf"
             download="Rohan_Karmacharya_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"

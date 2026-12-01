@@ -1,0 +1,256 @@
+# Portfolio — conventions
+
+Single-page Next.js 16 (App Router) portfolio. React 19, Tailwind CSS v4, `motion`, TypeScript (strict).
+Conventions are adapted from the SBR Success frontend, translated from a monorepo to a single app, with that repo's inconsistencies resolved (see "Deliberate differences from SBR Success" at the end).
+
+> **Migration status:** the repo is being migrated to these conventions step by step. Code that hasn't been migrated yet may not follow them. Every new file and every file you touch must follow them. Don't migrate files you have no other reason to touch.
+
+This Next.js version may differ from your training data. Before using a Next API you're unsure of, read the matching guide in `node_modules/next/dist/docs/`.
+
+## Commands
+
+```bash
+npm run dev          # local dev server
+npm run lint         # ESLint (includes import order, layer boundaries, no-explicit-any)
+npm run typecheck    # tsc --noEmit
+npm run format       # Prettier write
+npm run build        # production build
+npm run check        # lint + typecheck + format:check + build. Run before every commit.
+```
+
+A change is done only when `npm run check` passes.
+
+## Folder structure
+
+```text
+src/
+  app/                 # routes only: layout.tsx, page.tsx, opengraph-image.tsx, robots.ts, sitemap.ts
+  components/
+    ui/                # primitives: Button, IconButton, Badge, Card, Eyebrow, Input, Label, Textarea, Dialog, icons
+    shared/            # composites built from ui/, used by 2+ modules: Section, SectionHeading, Reveal, Logo, ...
+      layout/          # Section and other page-structure pieces
+      motion/          # Reveal, RevealItem, AnimatedCard, MagneticButton
+    modules/           # one folder per page section (feature)
+      site/            # navbar, footer, command palette, scroll progress, theme toggle
+      hero/  about/  tech-stack/  projects/  architecture/  ai-experience/
+      journey/  personal-projects/  personality/  contact/
+  content/             # all portfolio content and site config, typed (projects.ts, site.ts, sections.ts, ...)
+  hooks/               # use-*.ts, reusable React hooks
+  lib/
+    utils/             # pure helpers: classnames.ts (cn), scroll.ts, ...
+    motion/            # variants.ts (shared motion variants and easing)
+    styles/            # typography.ts and other class-string constants
+    theme.ts           # theme storage key, toggle, and the pre-paint init script
+  types/               # cross-cutting types only (content.ts). Component prop types live in the component file.
+  assets/images/       # statically imported images (next/image gets intrinsic sizes)
+public/                # files served by URL (résumé PDF)
+```
+
+Path alias: `@/*` → `./src/*`. Always import through `@/`. Parent-relative imports (`../`) are banned by lint. Same-folder `./` imports are fine.
+
+## Component layers
+
+| Layer | Lives in | May import | Must not import |
+| --- | --- | --- | --- |
+| Primitive | `components/ui/` | `lib/`, `types/`, third-party | `shared/`, `modules/`, `content/`, `hooks/` that read app state |
+| Shared composite | `components/shared/` | `ui/`, `lib/`, `hooks/`, `types/` | `modules/`, `content/` (except `site.ts` / `sections.ts`, for components like `SocialLinks`) |
+| Module (feature) | `components/modules/<feature>/` | `ui/`, `shared/`, `lib/`, `hooks/`, `content/`, `types/`, files in its own folder | another module's folder |
+| Route | `app/` | everything | — |
+| `lib/`, `hooks/`, `content/`, `types/` | — | each other and third-party | `components/` |
+
+ESLint enforces these boundaries. If you need something from another module, it belongs in `shared/` (or `ui/`). Move it there. Don't import across modules.
+
+**The 2+ rule: a pattern becomes a shared component only when it is used in two or more places.**
+- **Used once:** it stays local, either inline or as a file in that module's folder. Don't extract it "for later". Example: the Hero's floating glass tags stay in `modules/hero/`; they are not a `Badge` variant.
+- **Used 2+ times, all inside one module:** extract it as a local component in that module's folder.
+- **Used 2+ times across modules:** extract it to `ui/` (a single element with no app knowledge) or `shared/` (a composite of primitives).
+- When a second module needs a module-local component, move it to `shared/` or `ui/` at that point.
+
+**Deciding the layer:**
+- **`ui/`** holds a single styled element or a headless behavior wrapper with no app knowledge. It works anywhere, takes all content through props, and has no data imports.
+- **`shared/`** holds composites of primitives used across modules.
+- **`modules/<feature>/`** holds everything else for that section, including its local building blocks (e.g. `tech-chip.tsx` in `tech-stack/`).
+
+**Keep props minimal.** Every prop and every variant value must have at least one current caller. No speculative options ("might need `align="right"` someday"). Add the option in the change that first uses it. Remove a prop or variant when its last caller goes away.
+
+**Before writing markup, check the registry below.** If a shared component almost fits, extend it with a variant or prop. Never create a second version of an existing component.
+
+## Shared components and primitives registry
+
+Keep this list current. When you add a primitive or shared component, add a line here. Entries marked *(planned)* don't exist yet; their props are proposals that get trimmed to their actual callers when built.
+
+**ui/** (named exports, shadcn-style)
+- *(planned)* `Button` (`ui/button.tsx`): `variant` `solid | outline | link`, `size` `sm | md | lg`, `asChild` to render an `<a>`.
+- *(planned)* `IconButton` (`ui/icon-button.tsx`): round icon-only button, `size` `sm | md`; `aria-label` is required by its type.
+- *(planned)* `Badge` (`ui/badge.tsx`): pills and tags, `variant` `outline | accent`, `size` `sm | md`, `mono`.
+- *(planned)* `Card` (`ui/card.tsx`): glass surface, `radius`, `padding`, `interactive` (accent border on hover), `asChild`.
+- *(planned)* `Eyebrow` (`ui/eyebrow.tsx`): small uppercase mono label, `tone` `accent | muted`.
+- *(planned)* `Input`, `Textarea`, `Label` (`ui/input.tsx`, `ui/textarea.tsx`, `ui/label.tsx`).
+- *(planned)* `Dialog*` (`ui/dialog.tsx`): Radix Dialog parts. Provide Escape to close, focus trap, scroll lock and focus return.
+- *(planned)* Icons (`ui/icons.tsx`): only the icons used in 2+ places (`IconArrowRight`, `IconClose`, `IconSearch`). Each takes `ComponentProps<"svg">` and is `aria-hidden` by default.
+
+**shared/** (default export plus a named `…Props` type)
+- *(planned)* `Section` (`shared/layout/section.tsx`): page band. Props: `id`, `tone` `default | soft`, `spacing` `md | lg`, plus `<section>` props.
+- *(planned)* `SectionHeading` (`shared/section-heading.tsx`): eyebrow, `h2` and description. Props API to be agreed before it is built.
+- *(planned)* `Reveal` / `RevealItem` (`shared/motion/reveal.tsx`): scroll-reveal wrappers. Props: `variant`, `stagger`, `delayChildren`, `as`.
+- *(planned)* `AnimatedCard` (`shared/motion/animated-card.tsx`): `Card` that takes part in a reveal stagger and lifts on hover.
+- *(planned)* `MagneticButton` (`shared/motion/magnetic-button.tsx`): `Button` with a cursor pull, `strength`. Disabled under reduced motion.
+- *(planned)* `Overlay` (`shared/overlay.tsx`): animated dialog shell (backdrop + panel) over `ui/dialog`, using Radix `forceMount` with `AnimatePresence`, so each overlay keeps its own enter and exit animation.
+- *(planned)* `AuroraBackground`, `VisualFrame`, `Logo`, `SocialLinks`, `FormField`.
+
+## Writing components
+
+Primitive (`ui/`): cva variants, `cn` merging, native props spread, `data-slot`, named exports.
+
+```tsx
+// src/components/ui/badge.tsx
+import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
+
+import { cn } from "@/lib/utils/classnames";
+
+export const badgeVariants = cva("inline-flex items-center rounded-full", {
+  variants: {
+    variant: {
+      outline: "border border-border text-fg-muted",
+      accent: "bg-accent-soft text-accent",
+      glass: "glass-panel text-fg",
+    },
+    size: { sm: "px-2.5 py-1 text-[11px]", md: "px-3 py-1.5 text-xs" },
+    mono: { true: "font-mono", false: "" },
+  },
+  defaultVariants: { variant: "outline", size: "md", mono: false },
+});
+
+export type BadgeProps = ComponentProps<"span"> & VariantProps<typeof badgeVariants>;
+
+export function Badge({ className, variant, size, mono, ...props }: BadgeProps) {
+  return <span data-slot="badge" className={cn(badgeVariants({ variant, size, mono }), className)} {...props} />;
+}
+```
+
+Shared composite (`shared/`): built from primitives, takes content through props and `children`, exposes `className` plus `xClassName` props for its inner parts, and has JSDoc on any prop whose purpose isn't obvious.
+
+```tsx
+// src/components/shared/section-heading.tsx
+export type SectionHeadingProps = {
+  eyebrow: ReactNode;
+  title?: ReactNode;
+  description?: ReactNode;
+  align?: "center" | "left";
+  size?: "sm" | "md" | "lg";
+  /** `self`: each line reveals on its own scroll. `inherit`: a parent `Reveal` drives the stagger. */
+  reveal?: "self" | "inherit";
+  className?: string;
+  titleClassName?: string;
+  descriptionClassName?: string;
+};
+
+export default function SectionHeading({ eyebrow, title, align = "center", size = "lg", ...rest }: SectionHeadingProps) {
+  /* ... */
+}
+```
+
+Rules:
+- **Composition over configuration.** Pass content as `children` or `ReactNode` props (`title`, `action`, `footer`). Don't add a boolean prop per caller.
+- **No feature knowledge in `ui/` or `shared/`.** No `isProjectModal`-style props. If one caller needs something special, it passes a `className` or a slot.
+- **`className` always merges last** through `cn(...)`, so callers can override. Never build classes with template literals inside `cn`.
+- **Polymorphism** uses `asChild` (Radix `Slot`) on primitives, e.g. `<Button asChild><a href="…">…</a></Button>`. Use `as` only on motion wrappers (`Reveal as="ul"`).
+- **Lookups** for per-item components (project visuals) go in a typed registry, `Record<ProjectVisualKey, ComponentType>`, in that module's `visuals/index.ts`.
+- **Icons:** an icon used in 2+ places lives in `ui/icons.tsx`. A single-use icon may stay inline in its component or come from `react-icons`. Never paste a second copy of an existing icon's path.
+- **Accessibility:** decorative SVGs are `aria-hidden`; icon-only controls need `aria-label`; overlays use `Overlay` / `ui/dialog`, never a hand-rolled `fixed inset-0` backdrop.
+
+## Server and client components
+
+- **`app/page.tsx` and `app/layout.tsx` are server components.** Never put `"use client"` on a route file.
+- Sections are server components by default. Add `"use client"` only on the smallest component that needs state, effects, event handlers, browser APIs, or `motion` hooks (`useReducedMotion`, `useScroll`, …). Name these files for what they do (`rotating-line.tsx`, `animated-counter.tsx`, `contact-form.tsx`).
+- Server components pass static markup into client wrappers through `children` (e.g. a server section renders `<Reveal>` around static text).
+- Content imports (`@/content/*`) happen in server components where possible. Pass plain serializable props to client components; never pass functions or component types across the boundary.
+
+## Naming
+
+| Thing | Convention | Example |
+| --- | --- | --- |
+| Files and folders | kebab-case, no exceptions | `section-heading.tsx`, `personal-projects/` |
+| Components | PascalCase, matching the file name | `SectionHeading` in `section-heading.tsx` |
+| Hooks | `use-*.ts` file, `useX` export | `use-active-section.ts` → `useActiveSection` |
+| Constants | SCREAMING_SNAKE_CASE, `as const` | `SITE`, `SECTIONS`, `SOCIAL_LINKS` |
+| Types | PascalCase; props are `<Component>Props` | `ProjectCardProps`, `SectionId` |
+| Variants | `<component>Variants` | `buttonVariants` |
+| Booleans | `is` / `has` / `should` prefix | `isOpen`, `hasFooter` |
+
+Exports:
+- `ui/` uses **named** exports, and also exports `…Variants` and `…Props`.
+- `shared/`, `modules/` and `hooks/` use a **default** export for the component or hook, plus named exports for its `…Props` type and any constants.
+- `lib/`, `content/` and `types/` use **named** exports only.
+- Next route files use the default export that Next requires.
+
+**Barrel files:** an `index.ts` only for a folder that acts as one unit with a public API (e.g. `modules/projects/visuals/index.ts` exporting the registry). Never put a barrel at the root of `ui/`, `shared/`, `modules/`, `lib/` or `hooks/`. Import from the file directly.
+
+## TypeScript
+
+- `tsconfig.json`: `strict: true`, `noUncheckedIndexedAccess: true`, `allowJs: false` once the migration is finished.
+- **No `any`.** `@typescript-eslint/no-explicit-any` is an error and `eslint-disable` for it is not accepted. Use instead:
+  - `unknown` plus narrowing for untrusted input (form data, `localStorage`, JSON);
+  - generics for reusable helpers (`function pick<T>(…)`);
+  - types inferred from data (`typeof SECTIONS[number]["id"]`) and `VariantProps<typeof x>`.
+- **No type assertions** except `as const` (`@typescript-eslint/consistent-type-assertions`). No non-null `!`. Narrow with guards instead: `.filter((x): x is T => Boolean(x))`.
+- `import type { … }` for type-only imports (lint-enforced).
+- Props: `type XProps = …`. Extend native elements with `ComponentProps<"button">` and `Omit<…>` instead of re-declaring `onClick`, `type`, etc.
+- Content files declare a type in `src/types/content.ts` and use `satisfies` so literals stay narrow:
+
+```ts
+// src/content/sections.ts
+export const SECTIONS = [
+  { id: "top", label: "Home", inNav: true },
+  { id: "about", label: "About", inNav: true },
+  // ...
+] as const satisfies readonly SectionLink[];
+
+export type SectionId = (typeof SECTIONS)[number]["id"];
+```
+
+## Content and config
+
+- **All user-facing copy lives in `src/content/`, none of it inline in modules.** That includes section eyebrows, headings, intro paragraphs, button labels, form labels and placeholders, and captions, as well as the structured data (projects, personal projects, tech stack, journey, AI experience, architecture nodes, personality items, hero lines). One file per module, e.g. `content/about.ts` exports `ABOUT` with `eyebrow`, `title`, `paragraphs`, `quote`, `facts`, `principles`.
+- **Site-wide config lives in `src/content/site.ts`**: name, title, description, URL, email, the résumé path (`/resume/Rohan_Karmacharya_Resume.pdf`) and its download name, and `SOCIAL_LINKS`.
+- **The section list has one source, `src/content/sections.ts`.** The navbar, footer, command palette and active-section tracking all read it. Section `id`s are typed as `SectionId`.
+- Components never hardcode copy, an email, URL, file path, count or list. Derive counts from data (`PROJECTS.length`).
+- Accessibility strings (`aria-label`, `alt`) count as copy and live in `content/` too.
+- Non-copy magic numbers (scroll offsets, timings) are named constants at the top of the file that uses them, or in `lib/` if shared.
+
+## Styling
+
+- Tailwind v4 is configured in CSS. All tokens live in `@theme` in `src/app/globals.css`. There is no `tailwind.config.*`; don't add one.
+- Use semantic tokens: `bg-bg`, `bg-bg-soft`, `bg-surface`, `text-fg`, `text-fg-muted`, `border-border`, `text-accent`, `text-accent-2`, `bg-accent-soft`, `text-accent-fg`. No raw hex values in components. Brand colors for social hovers live in `SOCIAL_LINKS`.
+- Dark mode uses the `.dark` class on `<html>` (`@custom-variant dark`), which redefines the tokens. Theme logic lives only in `src/lib/theme.ts`.
+- Variants use `cva` in `ui/`, and `cn` from `@/lib/utils/classnames` everywhere. When you add a custom `@theme` token name, add it to the `extendTailwindMerge` config in `classnames.ts` as well.
+- Heading styles (`SECTION_TITLE_LG`, `SECTION_TITLE_MD`, …) live in `src/lib/styles/typography.ts`. Headings take their size from there, never ad hoc.
+- `.glass-panel`, `.noise-overlay` and the aurora keyframes in `globals.css` are the only custom CSS classes. Prefer a `ui/` variant over a new global class.
+- Motion variants and easing come from `src/lib/motion/variants.ts`. Infinite animations must respect `useReducedMotion()`.
+
+## Tooling
+
+- **ESLint** (flat config): `next/core-web-vitals` + `next/typescript`, plus:
+  - `@typescript-eslint/no-explicit-any`: error
+  - `@typescript-eslint/consistent-type-imports`, `consistent-type-assertions` (`as const` only), `no-non-null-assertion`
+  - `import/order`: groups builtin → external → internal (`@/`) → sibling, a blank line between groups, alphabetized; `import type` statements last
+  - `no-restricted-imports`: no `../`, plus the layer boundaries in the table above
+- **Prettier** with `prettier-plugin-tailwindcss` (class sorting). Double quotes, semicolons, 2-space indent, `printWidth` 110. Don't hand-format; run `npm run format`.
+- **Commits**: Conventional Commits (`feat:`, `fix:`, `refactor:`, `chore:`, `style:`, `docs:`), imperative and lowercase, one logical change per commit.
+
+## Deliberate differences from SBR Success
+
+SBR Success is the reference, but these parts of it were not carried over:
+
+1. **Mixed file naming** (`PageHeader.tsx`, `statsCard.tsx`, `hybridToolTip.tsx` next to kebab-case files; `business_types.ts` next to `admin-routes-access.ts`). Here everything is kebab-case. Mixed casing breaks on case-insensitive filesystems and makes files hard to find.
+2. **Parallel versions of one component** (`ui/button.tsx` and `ui/button/button-global.tsx` with a second variant map and hardcoded colors; `SectionHeader`, `SectionHead`, `HomeSection` and `SiteSection` as four section wrappers; `ui/slider.tsx` and `ui/slider/slider.tsx`). Here each pattern has exactly one component, extended with variants.
+3. **Feature flags inside shared components** (`CommonModal`'s `isChatbot`). Shared components here know nothing about features.
+4. **`any` in practice** (about 100 uses and 22 `eslint-disable` comments) despite strict mode. Here `no-explicit-any` is an error with no disables.
+5. **No import ordering, ~400 `../` imports, no layer enforcement.** Here import order, alias-only imports and layer boundaries are linted.
+6. **No formatter**, leading to mixed 2- and 4-space indentation and mixed semicolons. Here Prettier is used.
+7. **Grab-bag `types/index.ts`** (850+ lines). Here types sit next to their data or component; `src/types/` only holds cross-cutting content types.
+8. **Spacing tokens named `sm`, `md`, `lg`**, which collide with Tailwind's `max-w-*` / `w-*` names and need a documented workaround. Don't introduce custom tokens that reuse Tailwind's own names.
+9. **Typography constants in `components/shared/`.** Here they live in `lib/styles/`, so `ui/` can use them without breaking the layer rule.
+10. **Commented-out code and render-time `console.log`** in route files. Delete dead code; git keeps history.
+11. **`framer-motion`** is used there; here it's `motion` (`motion/react`), the same library under its current package name.
