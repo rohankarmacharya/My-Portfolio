@@ -48,6 +48,7 @@ There is no API or database layer in this repo, so there are no rules for them.
 - Each target delegates to an npm script in `package.json`, which stays the single definition of the command (Vercel and CI call the npm scripts). To add a command: add the npm script, then a Makefile target and a `help` line for it. Never one without the other.
 - Targets that need dependencies reinstall them from the lockfile when `package-lock.json` changed.
 - **A change is done only when `make check` passes.**
+- **No visual QA by Claude.** Never use Playwright, headless browsers, screenshots, or start a server (`make dev`, `make start`) to check the UI. The owner verifies every change on the Vercel preview and reports back. After `make check` passes, list what to look at instead (e.g. "check the hero tagline at 320px, both themes").
 
 ## Git workflow
 

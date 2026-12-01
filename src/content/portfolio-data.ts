@@ -36,12 +36,12 @@ import type {
   PhilosophyPrinciple,
   Project,
   Stat,
-  TechGroup,
+  TechTier,
 } from "@/types/content";
 
 // Rotating hero descriptor lines: each one is a real, specific claim, not a buzzword.
 export const heroLines: string[] = [
-  "Building resilient APIs.",
+  "Backends for marketplaces and data-heavy products.",
   "Designing clean architectures.",
   "Shipping RBAC & auth systems.",
   "Exploring AI-native backends.",
@@ -49,11 +49,11 @@ export const heroLines: string[] = [
 
 // Floating background chips in the hero: kept short, mono-styled.
 export const heroFloatingTags: string[] = [
-  "Go",
-  "Node.js",
   "TypeScript",
+  "NestJS",
+  "Node.js",
   "PostgreSQL",
-  "Redis",
+  "Supabase",
   "Docker",
   "REST",
   "RBAC",
@@ -83,69 +83,46 @@ export const philosophyPrinciples: PhilosophyPrinciple[] = [
   },
 ];
 
-// Tech stack, grouped for the interactive grid. `icon` is a react-icons component
-// where a maintained brand icon exists; entries without one fall back to a
-// monogram tile rendered by TechStack.jsx (kept visually consistent, not "missing").
-export const techStack: TechGroup[] = [
+// Tech stack in two tiers: what I use day to day, then what I've worked with. `icon` is a
+// react-icons component where a maintained brand icon exists; entries without one fall back to
+// a monogram tile rendered by tech-stack.tsx (kept visually consistent, not "missing").
+export const techStack: TechTier[] = [
   {
-    category: "Languages",
+    key: "daily",
+    label: "Daily drivers",
     items: [
-      { name: "Go", icon: SiGo },
       { name: "TypeScript", icon: SiTypescript },
-      { name: "JavaScript", icon: SiJavascript },
-      { name: "Python", icon: SiPython },
-    ],
-  },
-  {
-    category: "Backend",
-    items: [
-      { name: "Fiber", icon: null },
-      { name: "Echo", icon: null },
-      { name: "Express", icon: SiExpress },
       { name: "Node.js", icon: SiNodedotjs },
       { name: "NestJS", icon: SiNestjs },
-    ],
-  },
-  {
-    category: "Databases",
-    items: [
       { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "MySQL", icon: SiMysql },
-      { name: "Redis", icon: SiRedis },
       { name: "Supabase", icon: SiSupabase },
-    ],
-  },
-  {
-    category: "ORM & Docs",
-    items: [
-      { name: "Prisma", icon: SiPrisma },
-      { name: "GORM", icon: null },
+      { name: "Docker", icon: SiDocker },
+      { name: "Git", icon: SiGit },
+      { name: "GitHub", icon: SiGithub },
       { name: "Swagger", icon: SiSwagger },
     ],
   },
   {
-    category: "DevOps",
+    key: "familiar",
+    label: "Familiar with",
     items: [
-      { name: "Docker", icon: SiDocker },
-      { name: "Git", icon: SiGit },
-      { name: "GitHub", icon: SiGithub },
-    ],
-  },
-  {
-    category: "Frontend familiarity",
-    items: [
+      { name: "Go", icon: SiGo },
+      { name: "Fiber", icon: null },
+      { name: "Echo", icon: null },
+      { name: "GORM", icon: null },
+      { name: "Python", icon: SiPython },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "Express", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "MySQL", icon: SiMysql },
+      { name: "Redis", icon: SiRedis },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Firebase", icon: SiFirebase },
+      { name: "Gemini API", icon: SiGooglegemini },
+      { name: "LangChain", icon: SiLangchain },
       { name: "React", icon: SiReact },
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
-    ],
-  },
-  {
-    category: "AI & Integrations",
-    items: [
-      { name: "Gemini API", icon: SiGooglegemini },
-      { name: "LangChain", icon: SiLangchain },
-      { name: "Firebase", icon: SiFirebase },
     ],
   },
 ];
@@ -285,8 +262,7 @@ export const journey: JourneyStep[] = [
   {
     stage: "Foundations",
     title: "BSc. Computer Science & Information Technology",
-    detail:
-      "Nagarjuna College of Information Technology (NCIT), Lalitpur. Expected graduation February 2026.",
+    detail: "Nagarjuna College of Information Technology (NCIT), Lalitpur. Graduated February 2026.",
   },
   {
     stage: "Building",
@@ -366,8 +342,8 @@ export const personalityItems: PersonalityItem[] = [
 export const commandActions = (helpers?: CommandActionHelpers): CommandAction[] => [
   { id: "home", label: "Go to Home", section: "top" },
   { id: "about", label: "Go to About", section: "about" },
-  { id: "stack", label: "Go to Tech Stack", section: "stack" },
   { id: "work", label: "Go to Projects", section: "work" },
+  { id: "stack", label: "Go to Tech Stack", section: "stack" },
   { id: "journey", label: "Go to Journey", section: "journey" },
   { id: "personal", label: "Go to Personal Projects", section: "personal" },
   { id: "contact", label: "Go to Contact", section: "contact" },

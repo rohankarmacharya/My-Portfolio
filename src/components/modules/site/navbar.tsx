@@ -14,8 +14,8 @@ import ThemeToggle from "./theme-toggle";
 const NAV_LINKS = [
   { id: "top", label: "Home" },
   { id: "about", label: "About" },
-  { id: "stack", label: "Stack" },
   { id: "work", label: "Work" },
+  { id: "stack", label: "Stack" },
   { id: "journey", label: "Journey" },
   { id: "personal", label: "Personal" },
   { id: "contact", label: "Contact" },

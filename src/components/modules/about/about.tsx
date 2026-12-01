@@ -78,7 +78,7 @@ const About = () => {
             {[
               "Based in Lalitpur, Nepal",
               "Backend-first, frontend-fluent",
-              "Currently exploring Go, NestJS & distributed systems",
+              "Currently exploring Go & distributed systems",
             ].map((fact) => (
               <motion.li
                 key={fact}
