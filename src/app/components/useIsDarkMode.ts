@@ -15,7 +15,7 @@ function getSnapshot() {
   return document.documentElement.classList.contains("dark");
 }
 
-// Matches THEME_INIT_SCRIPT's default in app/layout.tsx.
+// Matches THEME_INIT_SCRIPT's default in src/app/layout.tsx.
 function getServerSnapshot() {
   return true;
 }
