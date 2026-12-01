@@ -43,7 +43,24 @@ There is no API or database layer in this repo, so there are no rules for them.
 ## Git workflow
 
 - **Claude never runs `git add`, `git commit`, `git push`, or anything that rewrites history** (`reset`, `rebase`, `commit --amend`, `merge`). It doesn't switch branches either. The owner stages, commits and pushes every change.
-- Claude leaves its changes uncommitted in the working tree. When a change is done, it ends with a suggested commit message in Conventional Commits format, **under 100 characters**, e.g. `refactor: extract SectionHeading and replace 9 inline headings`.
+- Claude leaves its changes uncommitted in the working tree. When a change is done, it ends with a suggested commit message that passes the commit-msg hook (see "Commit messages" below), e.g. `refactor: extract section heading and replace 9 inline headings`.
+
+### Commit messages
+
+Husky runs `commitlint` on every commit (`commitlint.config.mjs`). A message that breaks a rule is rejected, so write it correctly the first time:
+
+- **One line, under 100 characters.** No body, no footer.
+- **Form:** `type: subject` or `type(scope): subject`. Types: `feat`, `fix`, `refactor`, `chore`, `style`, `docs`, `test`, `perf`, `build`, `ci`, `revert`.
+- **All lowercase.** Letters, digits and single spaces only, plus these symbols: the colon after the type, and comma, semicolon and hyphen in the subject. A hyphen is also fine in the scope (`feat(tech-stack): ...`).
+- **No other symbols:** no periods, parentheses in the subject, quotes, `&`, `!`, underscores, slashes or non-ASCII letters. Spell versions without dots (`update next to 16 4 6`).
+- The subject starts and ends with a letter or digit. Use imperative mood ("add", not "added").
+- Merge and revert messages that git writes itself are exempt.
+
+### Git hooks (husky)
+
+- **`commit-msg`:** runs the rules above.
+- **`pre-push`:** runs `make check` (lint, format check and production build). A push is blocked when any of them fails. Fix the cause. Never bypass with `--no-verify`.
+- Hooks install on `npm install`/`npm ci` through the `prepare` script.
 - Before editing, check the current branch (`git branch --show-current`). If it isn't the branch agreed for the task, say so before making changes.
 
 ## Folder structure
@@ -269,7 +286,7 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
   - `import/order`: groups builtin → external → internal (`@/`) → sibling, a blank line between groups, alphabetized; `import type` statements last
   - `no-restricted-imports`: no `../`, plus the layer boundaries in the table above
 - **Prettier** with `prettier-plugin-tailwindcss` (class sorting). Double quotes, semicolons, 2-space indent, `printWidth` 110. Don't hand-format; run `make format`.
-- **Commits**: Conventional Commits (`feat:`, `fix:`, `refactor:`, `chore:`, `style:`, `docs:`), imperative and lowercase, under 100 characters, one logical change per commit. The owner makes the commits (see "Git workflow").
+- **Commits and hooks**: husky + commitlint enforce the commit message rules, and a pre-push build. One logical change per commit. The owner makes the commits. See "Git workflow".
 
 ## Deliberate differences from SBR Success
 
