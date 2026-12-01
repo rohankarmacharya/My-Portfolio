@@ -3,21 +3,22 @@
 import { motion, useReducedMotion } from "motion/react";
 import React from "react";
 
-// Catalog -> cart -> order flow: commerce request path, abstracted.
-const CATALOG = { x: 40, y: 75, label: "Catalog" };
-const ORDER = { x: 160, y: 75, label: "Order" };
-const STOPS = [CATALOG, { x: 100, y: 75, label: "Cart" }, ORDER];
+// Job -> Driver -> Delivered: a freight request moving from posting to drop-off, abstracted.
+// The pin marks the destination.
+const JOB = { x: 40, y: 75, label: "Job" };
+const DELIVERED = { x: 160, y: 75, label: "Delivered" };
+const STOPS = [JOB, { x: 100, y: 75, label: "Driver" }, DELIVERED];
 
-const RbCommerceVisual = () => {
+const FreightconxVisual = () => {
   const reduce = useReducedMotion();
 
   return (
     <>
       <line
-        x1={CATALOG.x}
-        y1={CATALOG.y}
-        x2={ORDER.x}
-        y2={ORDER.y}
+        x1={JOB.x}
+        y1={JOB.y}
+        x2={DELIVERED.x}
+        y2={DELIVERED.y}
         stroke="var(--color-border)"
         strokeWidth="1.5"
       />
@@ -28,7 +29,7 @@ const RbCommerceVisual = () => {
               key={i}
               r="3.5"
               fill="var(--color-accent)"
-              animate={{ cx: [CATALOG.x, ORDER.x], cy: CATALOG.y }}
+              animate={{ cx: [JOB.x, DELIVERED.x], cy: JOB.y }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: i * 1.1 }}
             />
           ),
@@ -57,8 +58,18 @@ const RbCommerceVisual = () => {
           </text>
         </g>
       ))}
+      <g transform={`translate(${DELIVERED.x} ${DELIVERED.y - 1})`}>
+        <path
+          d="M0 -7C-4 -7 -6 -4 -6 -1.5C-6 2 0 8 0 8C0 8 6 2 6 -1.5C6 -4 4 -7 0 -7Z"
+          fill="none"
+          stroke="var(--color-accent-2)"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+        <circle cx="0" cy="-1.5" r="2" fill="var(--color-accent-2)" />
+      </g>
     </>
   );
 };
 
-export default RbCommerceVisual;
+export default FreightconxVisual;

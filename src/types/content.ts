@@ -10,7 +10,7 @@ export type Stat = { value: number; suffix: string; label: string };
 
 export type PhilosophyPrinciple = { title: string; description: string };
 
-export type ProjectVisualKey = "grc" | "school-erp" | "tigg" | "rbcommerce" | "aatmaveda";
+export type ProjectVisualKey = "grc" | "school-erp" | "tigg" | "freightconx" | "sbr";
 
 export type Project = {
   slug: string;

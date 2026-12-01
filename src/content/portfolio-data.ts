@@ -8,7 +8,9 @@ import {
   SiPostgresql,
   SiMongodb,
   SiMysql,
+  SiNestjs,
   SiRedis,
+  SiSupabase,
   SiPrisma,
   SiDocker,
   SiGit,
@@ -101,6 +103,7 @@ export const techStack: TechGroup[] = [
       { name: "Echo", icon: null },
       { name: "Express", icon: SiExpress },
       { name: "Node.js", icon: SiNodedotjs },
+      { name: "NestJS", icon: SiNestjs },
     ],
   },
   {
@@ -110,6 +113,7 @@ export const techStack: TechGroup[] = [
       { name: "MongoDB", icon: SiMongodb },
       { name: "MySQL", icon: SiMysql },
       { name: "Redis", icon: SiRedis },
+      { name: "Supabase", icon: SiSupabase },
     ],
   },
   {
@@ -144,20 +148,6 @@ export const techStack: TechGroup[] = [
       { name: "Firebase", icon: SiFirebase },
     ],
   },
-];
-
-// Derived, honest stats: every number below is directly countable from the
-// content in this file (stack items, projects, security mechanisms). None of
-// these are estimated years-of-experience or client counts.
-export const stats: Stat[] = [
-  { value: 5, suffix: "", label: "Flagship systems designed" },
-  {
-    value: techStack.reduce((n, g) => n + g.items.length, 0),
-    suffix: "+",
-    label: "Technologies across the stack",
-  },
-  { value: 4, suffix: "", label: "Database engines" },
-  { value: 3, suffix: "", label: "Auth layers: JWT, RBAC, 2FA" },
 ];
 
 // Flagship case-study projects: no outbound links (proprietary/client work).
@@ -211,27 +201,53 @@ export const projects: Project[] = [
     visual: "tigg",
   },
   {
-    slug: "rbcommerce",
-    name: "RBCommerce",
+    slug: "freightconx",
+    name: "FreightConx",
     thesis:
-      "A backend API for an e-commerce platform: products, orders, and inventory, built to stay predictable as catalog size and order volume grow.",
+      "A freight and logistics marketplace for the Australian market, connecting people who need freight moved with drivers. A NestJS backend on Supabase Postgres serving a Flutter app, covering payments, live tracking, chat and driver verification.",
     context:
-      "Handles the core commerce data model and the request paths that matter most under load: browsing, checkout, and order state changes. Authentication and clear API boundaries keep the storefront and admin surfaces working against the same reliable contract.",
-    highlights: ["Product catalog", "Order management", "Inventory", "Authentication", "REST API design"],
-    stack: ["Node.js", "Express", "PostgreSQL", "JWT"],
-    visual: "rbcommerce",
+      "A freight and logistics marketplace for the Australian market, connecting people who need freight moved with drivers. A NestJS backend on Supabase Postgres serving a Flutter app, covering payments, live tracking, chat and driver verification.",
+    highlights: [
+      "NestJS",
+      "Supabase (PostgreSQL)",
+      "Stripe Connect",
+      "Real-time GPS tracking",
+      "Driver verification",
+    ],
+    stack: ["NestJS", "Supabase (PostgreSQL)", "Stripe Connect"],
+    visual: "freightconx",
   },
   {
-    slug: "aatmaveda",
-    name: "AatmaVeda Backend",
+    slug: "sbr",
+    name: "SBR Success",
     thesis:
-      "A backend for a content and knowledge-sharing platform, built around clear content models and straightforward API access for the client apps that consume it.",
+      "Backend and data work on an Australian small business restructuring directory: ETL, reporting and analytics that put verified, live data behind the public statistics and explorer pages.",
     context:
-      "Focused on structuring and serving content reliably, the unglamorous but essential work of getting data modeling, retrieval, and API boundaries right so the frontend never has to work around the backend.",
-    highlights: ["Content modeling", "REST APIs", "Authentication"],
-    stack: ["Node.js", "TypeScript", "MongoDB"],
-    visual: "aatmaveda",
+      "Backend and data work on an Australian small business restructuring directory: ETL, reporting and analytics that put verified, live data behind the public statistics and explorer pages.",
+    highlights: [
+      "Supabase (PostgreSQL)",
+      "ETL pipelines",
+      "Analytics & reporting",
+      "Admin tooling",
+      "Data verification",
+    ],
+    stack: ["Supabase (PostgreSQL)"],
+    visual: "sbr",
   },
+];
+
+// Derived, honest stats: every number below is directly countable from the
+// content in this file (stack items, projects, security mechanisms). None of
+// these are estimated years-of-experience or client counts.
+export const stats: Stat[] = [
+  { value: projects.length, suffix: "", label: "Flagship systems designed" },
+  {
+    value: techStack.reduce((n, g) => n + g.items.length, 0),
+    suffix: "+",
+    label: "Technologies across the stack",
+  },
+  { value: 4, suffix: "", label: "Database engines" },
+  { value: 3, suffix: "", label: "Auth layers: JWT, RBAC, 2FA" },
 ];
 
 // Node-graph annotations for the Architecture Mindset section: a stylized
