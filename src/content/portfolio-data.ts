@@ -274,7 +274,7 @@ export const journey: JourneyStep[] = [
     stage: "Now",
     title: "Currently exploring",
     detail:
-      "Go's concurrency model, distributed-systems patterns, and AI-native backends built around Gemini and LangChain.",
+      "AI-native backends: LLM integrations, automations and ML-powered features, built mostly on Node.js and TypeScript with Gemini and LangChain.",
   },
 ];
 
