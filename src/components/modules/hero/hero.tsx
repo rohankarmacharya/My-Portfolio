@@ -9,17 +9,7 @@ import AuroraBackground from "@/components/shared/aurora-background";
 import MagneticButton from "@/components/shared/motion/magnetic-button";
 import { heroLines, heroFloatingTags } from "@/content/portfolio-data";
 import { fadeUp, stagger, blurIn, EASE } from "@/lib/motion/variants";
-
-const FLOAT_POSITIONS = [
-  { top: "14%", left: "6%", delay: 0 },
-  { top: "24%", right: "9%", delay: 0.6 },
-  { top: "66%", left: "5%", delay: 1.1 },
-  { top: "76%", right: "7%", delay: 0.3 },
-  { top: "44%", left: "3%", delay: 1.6 },
-  { top: "8%", right: "24%", delay: 0.9 },
-  { top: "52%", right: "3%", delay: 1.3 },
-  { top: "88%", left: "20%", delay: 0.45 },
-];
+import { cn } from "@/lib/utils/classnames";
 
 const Hero = () => {
   const reduceMotion = useReducedMotion();
@@ -40,38 +30,44 @@ const Hero = () => {
     >
       <AuroraBackground interactive />
 
-      {/* Floating tech badges: decorative, hidden from screen readers */}
+      {/* Floating tech badges: decorative, hidden from screen readers. Same ring and breakpoint
+          as before. Slots are placed inside a band that starts below the navbar and ends above the
+          scroll cue, so the ring keeps its shape on short screens without reaching the navbar. */}
       <div className="absolute inset-0 -z-10 hidden md:block" aria-hidden="true">
-        {heroFloatingTags.map((tag, i) => {
-          const pos = FLOAT_POSITIONS[i % FLOAT_POSITIONS.length];
-          if (!pos) return null;
-          return (
-            <motion.span
-              key={tag}
-              className="glass-panel absolute rounded-full border border-border px-3 py-1.5 font-mono text-xs text-fg shadow-sm"
-              style={pos}
-              initial={{ opacity: 0 }}
-              animate={
-                reduceMotion
-                  ? { opacity: 0.8 }
-                  : {
-                      opacity: 0.8,
-                      y: [0, -14, 0],
-                    }
-              }
-              transition={
-                reduceMotion
-                  ? { duration: 0.6 }
-                  : {
-                      opacity: { duration: 0.8, delay: 0.6 + pos.delay },
-                      y: { duration: 6 + i, repeat: Infinity, ease: "easeInOut", delay: pos.delay },
-                    }
-              }
-            >
-              {tag}
-            </motion.span>
-          );
-        })}
+        <div className="absolute inset-x-0" style={{ top: "calc(var(--nav-offset) + 1rem)", bottom: "4rem" }}>
+          {heroFloatingTags.map((tag, i) => {
+            const { side, x, y, delay } = tag.slot;
+            return (
+              <motion.span
+                key={tag.name}
+                className={cn(
+                  "glass-panel absolute rounded-full border border-border px-3 py-1.5 font-mono text-xs text-fg shadow-sm",
+                  !tag.isCore && "[@media(max-height:599px)]:hidden",
+                )}
+                style={{ top: `${y * 100}%`, [side]: `${x * 100}%` }}
+                initial={{ opacity: 0 }}
+                animate={
+                  reduceMotion
+                    ? { opacity: 0.8 }
+                    : {
+                        opacity: 0.8,
+                        y: [0, -14, 0],
+                      }
+                }
+                transition={
+                  reduceMotion
+                    ? { duration: 0.6 }
+                    : {
+                        opacity: { duration: 0.8, delay: 0.6 + delay },
+                        y: { duration: 6 + i, repeat: Infinity, ease: "easeInOut", delay },
+                      }
+                }
+              >
+                {tag.name}
+              </motion.span>
+            );
+          })}
+        </div>
       </div>
 
       <motion.div

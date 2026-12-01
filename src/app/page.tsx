@@ -21,8 +21,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
-      <TechStack />
       <ProjectsSection />
+      <TechStack />
       <ArchitectureMindset />
       <AIExperience />
       <Journey />

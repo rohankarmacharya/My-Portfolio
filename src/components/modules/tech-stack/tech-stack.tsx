@@ -6,7 +6,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Section from "@/components/shared/layout/section";
 import { techStack, stats } from "@/content/portfolio-data";
 import { fadeUp, scaleIn, stagger, revealOnScroll } from "@/lib/motion/variants";
-import type { TechItem } from "@/types/content";
+import { cn } from "@/lib/utils/classnames";
+import type { TechItem, TechTierKey } from "@/types/content";
 
 type AnimatedCounterProps = { value: number; suffix?: string };
 
@@ -39,25 +40,45 @@ const AnimatedCounter = ({ value, suffix = "" }: AnimatedCounterProps) => {
   );
 };
 
-const Chip = ({ name, icon: Icon }: TechItem) => (
-  <motion.div
-    variants={scaleIn}
-    whileHover={{ y: -4, scale: 1.04 }}
-    className="group glass-panel flex cursor-default items-center gap-2.5 rounded-xl px-4 py-2.5 transition-colors duration-300 hover:border-accent/50"
-  >
-    {Icon ? (
-      <Icon
-        aria-hidden="true"
-        className="h-4 w-4 shrink-0 text-fg-muted transition-colors duration-300 group-hover:text-accent"
-      />
-    ) : (
-      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-accent/15 font-mono text-[9px] font-bold text-accent">
-        {name.slice(0, 1)}
-      </span>
-    )}
-    <span className="text-sm font-medium">{name}</span>
-  </motion.div>
-);
+// Daily drivers sit on an accent-tinted surface at a larger size; the familiar tier keeps the
+// plain glass chip with muted text, so the two tiers read apart in both themes.
+const CHIP_STYLES: Record<TechTierKey, { chip: string; icon: string; name: string }> = {
+  daily: {
+    chip: "border border-accent/30 bg-accent-soft px-5 py-3 hover:border-accent/60",
+    icon: "h-5 w-5 text-accent",
+    name: "text-base text-fg",
+  },
+  familiar: {
+    chip: "glass-panel px-4 py-2.5 hover:border-accent/50",
+    icon: "h-4 w-4 text-fg-muted group-hover:text-accent",
+    name: "text-sm text-fg-muted",
+  },
+};
+
+type ChipProps = TechItem & { tier: TechTierKey };
+
+const Chip = ({ name, icon: Icon, tier }: ChipProps) => {
+  const styles = CHIP_STYLES[tier];
+  return (
+    <motion.div
+      variants={scaleIn}
+      whileHover={{ y: -4, scale: 1.04 }}
+      className={cn(
+        "group flex cursor-default items-center gap-2.5 rounded-xl transition-colors duration-300",
+        styles.chip,
+      )}
+    >
+      {Icon ? (
+        <Icon aria-hidden="true" className={cn("shrink-0 transition-colors duration-300", styles.icon)} />
+      ) : (
+        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-accent/15 font-mono text-[9px] font-bold text-accent">
+          {name.slice(0, 1)}
+        </span>
+      )}
+      <span className={cn("font-medium", styles.name)}>{name}</span>
+    </motion.div>
+  );
+};
 
 const TechStack = () => {
   return (
@@ -94,19 +115,19 @@ const TechStack = () => {
         ))}
       </motion.div>
 
-      {/* Category groups */}
+      {/* Tiers */}
       <div className="mx-auto flex max-w-5xl flex-col gap-10">
-        {techStack.map((group) => (
-          <motion.div key={group.category} {...revealOnScroll} variants={stagger(0.06)}>
+        {techStack.map((tier) => (
+          <motion.div key={tier.key} {...revealOnScroll} variants={stagger(0.06)}>
             <motion.h3
               variants={fadeUp}
               className="mb-4 font-mono text-sm tracking-[0.15em] text-fg-muted uppercase"
             >
-              {group.category}
+              {tier.label}
             </motion.h3>
             <motion.div variants={stagger(0.05)} className="flex flex-wrap gap-3">
-              {group.items.map((item) => (
-                <Chip key={item.name} {...item} />
+              {tier.items.map((item) => (
+                <Chip key={item.name} {...item} tier={tier.key} />
               ))}
             </motion.div>
           </motion.div>

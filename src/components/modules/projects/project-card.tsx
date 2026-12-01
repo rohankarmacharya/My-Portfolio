@@ -2,9 +2,9 @@ import { motion } from "motion/react";
 import React from "react";
 import type { ComponentType } from "react";
 
-import AatmaVedaVisual from "@/components/modules/projects/visuals/aatma-veda-visual";
+import FreightconxVisual from "@/components/modules/projects/visuals/freightconx-visual";
 import GrcVisual from "@/components/modules/projects/visuals/grc-visual";
-import RbCommerceVisual from "@/components/modules/projects/visuals/rb-commerce-visual";
+import SbrVisual from "@/components/modules/projects/visuals/sbr-visual";
 import SchoolErpVisual from "@/components/modules/projects/visuals/school-erp-visual";
 import TiggVisual from "@/components/modules/projects/visuals/tigg-visual";
 import VisualFrame from "@/components/shared/visual-frame";
@@ -15,8 +15,8 @@ const VISUALS: Record<ProjectVisualKey, ComponentType> = {
   grc: GrcVisual,
   "school-erp": SchoolErpVisual,
   tigg: TiggVisual,
-  rbcommerce: RbCommerceVisual,
-  aatmaveda: AatmaVedaVisual,
+  freightconx: FreightconxVisual,
+  sbr: SbrVisual,
 };
 
 export type ProjectCardProps = {

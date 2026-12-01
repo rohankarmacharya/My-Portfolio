@@ -8,7 +8,9 @@ import {
   SiPostgresql,
   SiMongodb,
   SiMysql,
+  SiNestjs,
   SiRedis,
+  SiSupabase,
   SiPrisma,
   SiDocker,
   SiGit,
@@ -28,33 +30,38 @@ import type {
   ArchitectureNode,
   CommandAction,
   CommandActionHelpers,
+  HeroFloatingTag,
   JourneyStep,
   PersonalProject,
   PersonalityItem,
   PhilosophyPrinciple,
   Project,
   Stat,
-  TechGroup,
+  TechTier,
 } from "@/types/content";
 
 // Rotating hero descriptor lines: each one is a real, specific claim, not a buzzword.
 export const heroLines: string[] = [
-  "Building resilient APIs.",
+  "Backends for marketplaces and data-heavy products.",
   "Designing clean architectures.",
   "Shipping RBAC & auth systems.",
   "Exploring AI-native backends.",
 ];
 
-// Floating background chips in the hero: kept short, mono-styled.
-export const heroFloatingTags: string[] = [
-  "Go",
-  "Node.js",
-  "TypeScript",
-  "PostgreSQL",
-  "Redis",
-  "Docker",
-  "REST",
-  "RBAC",
+// Floating background chips in the hero: kept short, mono-styled, scattered in a ring around the
+// hero text. Each chip owns its slot, so adding, removing or reordering chips never moves another.
+// To add a chip, give it a slot on the ring with `y` at least 0.2 away from chips on the same side
+// at a similar `x`, and keep `x` within 0.1 of the edge unless `y` puts it above or below the text.
+// Set `isCore: false` on chips that can be dropped below 600px tall.
+export const heroFloatingTags: HeroFloatingTag[] = [
+  { name: "TypeScript", slot: { side: "left", x: 0.06, y: 0.14, delay: 0 }, isCore: true },
+  { name: "NestJS", slot: { side: "right", x: 0.09, y: 0.24, delay: 0.6 }, isCore: true },
+  { name: "Node.js", slot: { side: "left", x: 0.05, y: 0.66, delay: 1.1 }, isCore: true },
+  { name: "PostgreSQL", slot: { side: "right", x: 0.07, y: 0.76, delay: 0.3 }, isCore: true },
+  { name: "Supabase", slot: { side: "left", x: 0.03, y: 0.44, delay: 1.6 }, isCore: true },
+  { name: "Docker", slot: { side: "right", x: 0.24, y: 0.08, delay: 0.9 }, isCore: true },
+  { name: "REST", slot: { side: "right", x: 0.03, y: 0.52, delay: 1.3 }, isCore: false },
+  { name: "RBAC", slot: { side: "left", x: 0.2, y: 0.88, delay: 0.45 }, isCore: false },
 ];
 
 // "Technical Philosophy" principle cards in the About section.
@@ -81,83 +88,48 @@ export const philosophyPrinciples: PhilosophyPrinciple[] = [
   },
 ];
 
-// Tech stack, grouped for the interactive grid. `icon` is a react-icons component
-// where a maintained brand icon exists; entries without one fall back to a
-// monogram tile rendered by TechStack.jsx (kept visually consistent, not "missing").
-export const techStack: TechGroup[] = [
+// Tech stack in two tiers: what I use day to day, then what I've worked with. `icon` is a
+// react-icons component where a maintained brand icon exists; entries without one fall back to
+// a monogram tile rendered by tech-stack.tsx (kept visually consistent, not "missing").
+export const techStack: TechTier[] = [
   {
-    category: "Languages",
+    key: "daily",
+    label: "Daily drivers",
     items: [
-      { name: "Go", icon: SiGo },
       { name: "TypeScript", icon: SiTypescript },
-      { name: "JavaScript", icon: SiJavascript },
-      { name: "Python", icon: SiPython },
-    ],
-  },
-  {
-    category: "Backend",
-    items: [
-      { name: "Fiber", icon: null },
-      { name: "Echo", icon: null },
-      { name: "Express", icon: SiExpress },
       { name: "Node.js", icon: SiNodedotjs },
-    ],
-  },
-  {
-    category: "Databases",
-    items: [
+      { name: "NestJS", icon: SiNestjs },
       { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "MySQL", icon: SiMysql },
-      { name: "Redis", icon: SiRedis },
-    ],
-  },
-  {
-    category: "ORM & Docs",
-    items: [
-      { name: "Prisma", icon: SiPrisma },
-      { name: "GORM", icon: null },
+      { name: "Supabase", icon: SiSupabase },
+      { name: "Docker", icon: SiDocker },
+      { name: "Git", icon: SiGit },
+      { name: "GitHub", icon: SiGithub },
       { name: "Swagger", icon: SiSwagger },
     ],
   },
   {
-    category: "DevOps",
+    key: "familiar",
+    label: "Familiar with",
     items: [
-      { name: "Docker", icon: SiDocker },
-      { name: "Git", icon: SiGit },
-      { name: "GitHub", icon: SiGithub },
-    ],
-  },
-  {
-    category: "Frontend familiarity",
-    items: [
+      { name: "Go", icon: SiGo },
+      { name: "Fiber", icon: null },
+      { name: "Echo", icon: null },
+      { name: "GORM", icon: null },
+      { name: "Python", icon: SiPython },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "Express", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "MySQL", icon: SiMysql },
+      { name: "Redis", icon: SiRedis },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Firebase", icon: SiFirebase },
+      { name: "Gemini API", icon: SiGooglegemini },
+      { name: "LangChain", icon: SiLangchain },
       { name: "React", icon: SiReact },
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
     ],
   },
-  {
-    category: "AI & Integrations",
-    items: [
-      { name: "Gemini API", icon: SiGooglegemini },
-      { name: "LangChain", icon: SiLangchain },
-      { name: "Firebase", icon: SiFirebase },
-    ],
-  },
-];
-
-// Derived, honest stats: every number below is directly countable from the
-// content in this file (stack items, projects, security mechanisms). None of
-// these are estimated years-of-experience or client counts.
-export const stats: Stat[] = [
-  { value: 5, suffix: "", label: "Flagship systems designed" },
-  {
-    value: techStack.reduce((n, g) => n + g.items.length, 0),
-    suffix: "+",
-    label: "Technologies across the stack",
-  },
-  { value: 4, suffix: "", label: "Database engines" },
-  { value: 3, suffix: "", label: "Auth layers: JWT, RBAC, 2FA" },
 ];
 
 // Flagship case-study projects: no outbound links (proprietary/client work).
@@ -211,27 +183,53 @@ export const projects: Project[] = [
     visual: "tigg",
   },
   {
-    slug: "rbcommerce",
-    name: "RBCommerce",
+    slug: "freightconx",
+    name: "FreightConx",
     thesis:
-      "A backend API for an e-commerce platform: products, orders, and inventory, built to stay predictable as catalog size and order volume grow.",
+      "A freight and logistics marketplace for the Australian market, connecting people who need freight moved with drivers. A NestJS backend on Supabase Postgres serving a Flutter app, covering payments, live tracking, chat and driver verification.",
     context:
-      "Handles the core commerce data model and the request paths that matter most under load: browsing, checkout, and order state changes. Authentication and clear API boundaries keep the storefront and admin surfaces working against the same reliable contract.",
-    highlights: ["Product catalog", "Order management", "Inventory", "Authentication", "REST API design"],
-    stack: ["Node.js", "Express", "PostgreSQL", "JWT"],
-    visual: "rbcommerce",
+      "A freight and logistics marketplace for the Australian market, connecting people who need freight moved with drivers. A NestJS backend on Supabase Postgres serving a Flutter app, covering payments, live tracking, chat and driver verification.",
+    highlights: [
+      "NestJS",
+      "Supabase (PostgreSQL)",
+      "Stripe Connect",
+      "Real-time GPS tracking",
+      "Driver verification",
+    ],
+    stack: ["NestJS", "Supabase (PostgreSQL)", "Stripe Connect"],
+    visual: "freightconx",
   },
   {
-    slug: "aatmaveda",
-    name: "AatmaVeda Backend",
+    slug: "sbr",
+    name: "SBR Success",
     thesis:
-      "A backend for a content and knowledge-sharing platform, built around clear content models and straightforward API access for the client apps that consume it.",
+      "Backend and data work on an Australian small business restructuring directory: ETL, reporting and analytics that put verified, live data behind the public statistics and explorer pages.",
     context:
-      "Focused on structuring and serving content reliably, the unglamorous but essential work of getting data modeling, retrieval, and API boundaries right so the frontend never has to work around the backend.",
-    highlights: ["Content modeling", "REST APIs", "Authentication"],
-    stack: ["Node.js", "TypeScript", "MongoDB"],
-    visual: "aatmaveda",
+      "Backend and data work on an Australian small business restructuring directory: ETL, reporting and analytics that put verified, live data behind the public statistics and explorer pages.",
+    highlights: [
+      "Supabase (PostgreSQL)",
+      "ETL pipelines",
+      "Analytics & reporting",
+      "Admin tooling",
+      "Data verification",
+    ],
+    stack: ["Supabase (PostgreSQL)"],
+    visual: "sbr",
   },
+];
+
+// Derived, honest stats: every number below is directly countable from the
+// content in this file (stack items, projects, security mechanisms). None of
+// these are estimated years-of-experience or client counts.
+export const stats: Stat[] = [
+  { value: projects.length, suffix: "", label: "Flagship systems designed" },
+  {
+    value: techStack.reduce((n, g) => n + g.items.length, 0),
+    suffix: "+",
+    label: "Technologies across the stack",
+  },
+  { value: 4, suffix: "", label: "Database engines" },
+  { value: 3, suffix: "", label: "Auth layers: JWT, RBAC, 2FA" },
 ];
 
 // Node-graph annotations for the Architecture Mindset section: a stylized
@@ -269,8 +267,7 @@ export const journey: JourneyStep[] = [
   {
     stage: "Foundations",
     title: "BSc. Computer Science & Information Technology",
-    detail:
-      "Nagarjuna College of Information Technology (NCIT), Lalitpur. Expected graduation February 2026.",
+    detail: "Nagarjuna College of Information Technology (NCIT), Lalitpur. Graduated February 2026.",
   },
   {
     stage: "Building",
@@ -282,7 +279,7 @@ export const journey: JourneyStep[] = [
     stage: "Now",
     title: "Currently exploring",
     detail:
-      "Go's concurrency model, distributed-systems patterns, and AI-native backends built around Gemini and LangChain.",
+      "AI-native backends: LLM integrations, automations and ML-powered features, built mostly on Node.js and TypeScript with Gemini and LangChain.",
   },
 ];
 
@@ -350,8 +347,8 @@ export const personalityItems: PersonalityItem[] = [
 export const commandActions = (helpers?: CommandActionHelpers): CommandAction[] => [
   { id: "home", label: "Go to Home", section: "top" },
   { id: "about", label: "Go to About", section: "about" },
-  { id: "stack", label: "Go to Tech Stack", section: "stack" },
   { id: "work", label: "Go to Projects", section: "work" },
+  { id: "stack", label: "Go to Tech Stack", section: "stack" },
   { id: "journey", label: "Go to Journey", section: "journey" },
   { id: "personal", label: "Go to Personal Projects", section: "personal" },
   { id: "contact", label: "Go to Contact", section: "contact" },

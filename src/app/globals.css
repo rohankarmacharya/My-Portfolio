@@ -32,6 +32,12 @@
   --color-accent-fg: #07080c;
 }
 
+/* Tallest navbar height (82px on desktop) plus a small gap. Section anchors use it as their
+   scroll-margin-top, and the hero chips stay below it. Change it here only. */
+:root {
+  --nav-offset: 5.5rem;
+}
+
 body {
   font-family:
     Outfit,
