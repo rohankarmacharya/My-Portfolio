@@ -1,10 +1,17 @@
 import React from "react";
+import type { ReactNode } from "react";
+
+export type VisualFrameProps = {
+  children: ReactNode;
+  className?: string;
+  aspect?: string;
+};
 
 /**
  * Consistent glass frame every per-project generative visual renders inside,
  * so five very different SVGs still read as one system.
  */
-const VisualFrame = ({ children, className = "", aspect = "aspect-[4/3]" }) => (
+const VisualFrame = ({ children, className = "", aspect = "aspect-[4/3]" }: VisualFrameProps) => (
   <div className={`relative ${aspect} glass-panel overflow-hidden rounded-3xl ${className}`}>
     <div
       className="absolute inset-0 opacity-[0.07]"

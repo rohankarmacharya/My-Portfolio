@@ -11,7 +11,7 @@
 # dependency change), so a stale node_modules never gets used by mistake.
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev build start lint lint-fix format format-check check
+.PHONY: help install dev build start lint lint-fix typecheck format format-check check
 
 help:
 	@echo "Portfolio commands"
@@ -27,9 +27,10 @@ help:
 	@echo "  Quality"
 	@echo "    make lint           ESLint"
 	@echo "    make lint-fix       ESLint with autofix"
+	@echo "    make typecheck      TypeScript, no emit"
 	@echo "    make format         Prettier, write changes"
 	@echo "    make format-check   Prettier, check only"
-	@echo "    make check          lint + format-check + build. Run before every commit."
+	@echo "    make check          lint + typecheck + format-check + build. Run before every commit."
 
 # ---------------------------------------------------------------------------------
 # Setup
@@ -67,6 +68,9 @@ lint: node_modules
 
 lint-fix: node_modules
 	npm run lint:fix
+
+typecheck: node_modules
+	npm run typecheck
 
 format: node_modules
 	npm run format

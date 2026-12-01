@@ -2,13 +2,19 @@
 
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import type { Project } from "@/app/types/content";
 
-const ProjectModal = ({ project, onClose }) => {
-  const closeRef = useRef(null);
+export type ProjectModalProps = {
+  project: Project | null;
+  onClose: () => void;
+};
+
+const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!project) return;
-    const onKeydown = (e) => {
+    const onKeydown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeydown);

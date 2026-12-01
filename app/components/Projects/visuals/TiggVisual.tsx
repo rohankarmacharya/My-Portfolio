@@ -5,11 +5,10 @@ import { motion, useReducedMotion } from "motion/react";
 
 // Three accounting primitives (Contacts / Journals / Accounts) in sync: a
 // traveling pulse along the triangle stands in for the SDK keeping them consistent.
-const NODES = [
-  { id: "contacts", x: 60, y: 108, label: "Contacts" },
-  { id: "journals", x: 100, y: 42, label: "Journals" },
-  { id: "accounts", x: 140, y: 108, label: "Accounts" },
-];
+const CONTACTS = { id: "contacts", x: 60, y: 108, label: "Contacts" };
+const JOURNALS = { id: "journals", x: 100, y: 42, label: "Journals" };
+const ACCOUNTS = { id: "accounts", x: 140, y: 108, label: "Accounts" };
+const NODES = [CONTACTS, JOURNALS, ACCOUNTS];
 
 const TiggVisual = () => {
   const reduce = useReducedMotion();
@@ -27,8 +26,8 @@ const TiggVisual = () => {
           r="4"
           fill="var(--color-accent-2)"
           animate={{
-            cx: [NODES[0].x, NODES[1].x, NODES[2].x, NODES[0].x],
-            cy: [NODES[0].y, NODES[1].y, NODES[2].y, NODES[0].y],
+            cx: [CONTACTS.x, JOURNALS.x, ACCOUNTS.x, CONTACTS.x],
+            cy: [CONTACTS.y, JOURNALS.y, ACCOUNTS.y, CONTACTS.y],
           }}
           transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
         />

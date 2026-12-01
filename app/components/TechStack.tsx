@@ -4,9 +4,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { fadeUp, scaleIn, stagger, viewport } from "./motionVariants";
 import { techStack, stats } from "@/app/data/portfolioData";
+import type { TechItem } from "@/app/types/content";
 
-const AnimatedCounter = ({ value, suffix = "" }) => {
-  const ref = useRef(null);
+type AnimatedCounterProps = { value: number; suffix?: string };
+
+const AnimatedCounter = ({ value, suffix = "" }: AnimatedCounterProps) => {
+  const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduceMotion = useReducedMotion();
   const [display, setDisplay] = useState(0);
@@ -15,8 +18,8 @@ const AnimatedCounter = ({ value, suffix = "" }) => {
     if (!inView || reduceMotion) return;
     const duration = 1200;
     const start = performance.now();
-    let raf;
-    const tick = (now) => {
+    let raf = 0;
+    const tick = (now: number) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       setDisplay(Math.round(eased * value));
@@ -34,7 +37,7 @@ const AnimatedCounter = ({ value, suffix = "" }) => {
   );
 };
 
-const Chip = ({ name, icon: Icon }) => (
+const Chip = ({ name, icon: Icon }: TechItem) => (
   <motion.div
     variants={scaleIn}
     whileHover={{ y: -4, scale: 1.04 }}

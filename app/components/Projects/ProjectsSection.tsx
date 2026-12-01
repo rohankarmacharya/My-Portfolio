@@ -5,12 +5,13 @@ import dynamic from "next/dynamic";
 import { motion } from "motion/react";
 import { fadeUp, viewport } from "../motionVariants";
 import { projects } from "@/app/data/portfolioData";
+import type { Project } from "@/app/types/content";
 import ProjectCard from "./ProjectCard";
 
 const ProjectModal = dynamic(() => import("./ProjectModal"), { ssr: false });
 
 const ProjectsSection = () => {
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState<Project | null>(null);
 
   return (
     <div id="work" className="w-full scroll-mt-20 px-[6%] py-24 sm:px-[12%]">

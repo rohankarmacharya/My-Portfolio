@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { Outfit, JetBrains_Mono } from "next/font/google";
+import type { ReactNode } from "react";
 import Script from "next/script";
 import "./globals.css";
 
@@ -17,7 +19,7 @@ const TITLE = "Rohan Karmacharya | Backend Developer";
 const DESCRIPTION =
   "Portfolio of Rohan Karmacharya, a backend developer building scalable systems with Go, Node.js, and TypeScript. Clean architecture, RBAC, and AI-integrated APIs.";
 
-export const metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL("https://my-portfolio-two-sigma-z37cyvf5yz.vercel.app"),
   title: TITLE,
   description: DESCRIPTION,
@@ -43,7 +45,7 @@ const THEME_INIT_SCRIPT = `
 })();
 `;
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>

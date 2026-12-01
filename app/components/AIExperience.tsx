@@ -2,11 +2,12 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
+import type { IconType } from "react-icons";
 import { SiGooglegemini, SiLangchain } from "react-icons/si";
 import { fadeUp, stagger, scaleIn, viewport } from "./motionVariants";
 import { aiExperience } from "@/app/data/portfolioData";
 
-const ICONS = { "Gemini API": SiGooglegemini, LangChain: SiLangchain };
+const ICONS: Record<string, IconType> = { "Gemini API": SiGooglegemini, LangChain: SiLangchain };
 
 const PromptFlow = () => {
   const reduce = useReducedMotion();

@@ -7,8 +7,11 @@ import { motion, useReducedMotion } from "motion/react";
 // literal, since the whole point of this project is reading codes.
 const BAR_WIDTHS = [3, 1, 2, 1, 4, 2, 1, 3, 2, 1, 1, 4, 2, 3, 1, 2];
 
-const BARS = BAR_WIDTHS.reduce((acc, w) => {
-  const prevEnd = acc.length ? acc[acc.length - 1].x + acc[acc.length - 1].w * 2 + 3 : 40;
+type Bar = { x: number; w: number };
+
+const BARS = BAR_WIDTHS.reduce<Bar[]>((acc, w) => {
+  const last = acc[acc.length - 1];
+  const prevEnd = last ? last.x + last.w * 2 + 3 : 40;
   acc.push({ x: prevEnd, w });
   return acc;
 }, []);

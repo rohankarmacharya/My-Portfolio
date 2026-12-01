@@ -4,6 +4,8 @@ Single-page Next.js 16 (App Router) portfolio. React 19, Tailwind CSS v4, `motio
 Conventions are adapted from the SBR Success frontend, translated from a monorepo to a single app, with that repo's inconsistencies resolved (see "Deliberate differences from SBR Success" at the end).
 
 > **Migration status:** the repo is being migrated to these conventions step by step. Code that hasn't been migrated yet may not follow them. Every new file and every file you touch must follow them. Don't migrate files you have no other reason to touch.
+>
+> **Done so far:** all source is TypeScript (strict, no `any`). **Not done yet:** the `src/` folder layout, the `ui/` / `shared/` / `modules/` layers, the `content/` data layer, kebab-case file names, `import/order` and boundary lint rules, and the server/client split of `page.tsx`. Files still sit where they were (`app/components/*`, `app/data/portfolioData.ts`, `app/types/content.ts`).
 
 This Next.js version may differ from your training data. Before using a Next API you're unsure of, read the matching guide in `node_modules/next/dist/docs/`.
 
@@ -245,7 +247,11 @@ Exports:
 
 ## TypeScript
 
-- `tsconfig.json`: `strict: true`, `noUncheckedIndexedAccess: true`, `allowJs: false` once the migration is finished.
+- `tsconfig.json`: `strict: true`, `noUncheckedIndexedAccess: true`, `allowJs: false`. `make typecheck` must pass with zero errors.
+- **Every source file is `.ts` or `.tsx`.** The only `.mjs` files are tool configs that need plain JavaScript to load (`eslint.config.mjs`, `postcss.config.mjs`, `commitlint.config.mjs`). `next.config.ts` is TypeScript.
+- **Indexed access is checked.** `array[i]` and `record[key]` are `T | undefined`. Handle it with a guard (`if (!pos) return null;`), by naming the item you mean instead of `STOPS[0]` (`const ORIGIN = {...}`), or by typing the key as a union (`Record<ProjectVisualKey, ...>`). Never with `!` or `as`.
+- `global.d.ts` references Next's static-image types, because `next-env.d.ts` is gitignored and only exists after a build. Don't delete it.
+- Content types live in `types/content.ts` and are used to annotate the exports of the content file (`export const projects: Project[] = [...]`). Keep literal-union keys (`ProjectVisualKey`) so lookup tables stay exhaustive.
 - **No `any`.** `@typescript-eslint/no-explicit-any` is an error and `eslint-disable` for it is not accepted. Use instead:
   - `unknown` plus narrowing for untrusted input (form data, `localStorage`, JSON);
   - generics for reusable helpers (`function pick<T>(…)`);
@@ -289,6 +295,7 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
 
 - **ESLint** (flat config): `next/core-web-vitals` + `next/typescript`, plus:
   - `@typescript-eslint/no-explicit-any`: error
+  - `@typescript-eslint/no-unused-vars` with `ignoreRestSiblings` (so `const { as, ...rest } = props` is allowed)
   - `@typescript-eslint/consistent-type-imports`, `consistent-type-assertions` (`as const` only), `no-non-null-assertion`
   - `import/order`: groups builtin → external → internal (`@/`) → sibling, a blank line between groups, alphabetized; `import type` statements last
   - `no-restricted-imports`: no `../`, plus the layer boundaries in the table above

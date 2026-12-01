@@ -21,9 +21,23 @@ import {
   SiGooglegemini,
   SiLangchain,
 } from "react-icons/si";
+import type {
+  AiExperience,
+  ArchitectureEdge,
+  ArchitectureNode,
+  CommandAction,
+  CommandActionHelpers,
+  JourneyStep,
+  PersonalProject,
+  PersonalityItem,
+  PhilosophyPrinciple,
+  Project,
+  Stat,
+  TechGroup,
+} from "@/app/types/content";
 
 // Rotating hero descriptor lines: each one is a real, specific claim, not a buzzword.
-export const heroLines = [
+export const heroLines: string[] = [
   "Building resilient APIs.",
   "Designing clean architectures.",
   "Shipping RBAC & auth systems.",
@@ -31,7 +45,7 @@ export const heroLines = [
 ];
 
 // Floating background chips in the hero: kept short, mono-styled.
-export const heroFloatingTags = [
+export const heroFloatingTags: string[] = [
   "Go",
   "Node.js",
   "TypeScript",
@@ -43,7 +57,7 @@ export const heroFloatingTags = [
 ];
 
 // "Technical Philosophy" principle cards in the About section.
-export const philosophyPrinciples = [
+export const philosophyPrinciples: PhilosophyPrinciple[] = [
   {
     title: "Clean Architecture first",
     description:
@@ -69,7 +83,7 @@ export const philosophyPrinciples = [
 // Tech stack, grouped for the interactive grid. `icon` is a react-icons component
 // where a maintained brand icon exists; entries without one fall back to a
 // monogram tile rendered by TechStack.jsx (kept visually consistent, not "missing").
-export const techStack = [
+export const techStack: TechGroup[] = [
   {
     category: "Languages",
     items: [
@@ -134,7 +148,7 @@ export const techStack = [
 // Derived, honest stats: every number below is directly countable from the
 // content in this file (stack items, projects, security mechanisms). None of
 // these are estimated years-of-experience or client counts.
-export const stats = [
+export const stats: Stat[] = [
   { value: 5, suffix: "", label: "Flagship systems designed" },
   {
     value: techStack.reduce((n, g) => n + g.items.length, 0),
@@ -146,7 +160,7 @@ export const stats = [
 ];
 
 // Flagship case-study projects: no outbound links (proprietary/client work).
-export const projects = [
+export const projects: Project[] = [
   {
     slug: "grc-platform",
     name: "GRC Platform",
@@ -221,7 +235,7 @@ export const projects = [
 
 // Node-graph annotations for the Architecture Mindset section: a stylized
 // request lifecycle through a typical system here.
-export const architectureNodes = [
+export const architectureNodes: ArchitectureNode[] = [
   { id: "client", label: "Client", sub: "Web / mobile" },
   { id: "gateway", label: "API Gateway", sub: "Routing, rate limits" },
   { id: "auth", label: "Auth Middleware", sub: "JWT · RBAC · 2FA" },
@@ -230,7 +244,7 @@ export const architectureNodes = [
   { id: "db", label: "Database", sub: "PostgreSQL / MongoDB" },
 ];
 
-export const architectureEdges = [
+export const architectureEdges: ArchitectureEdge[] = [
   ["client", "gateway"],
   ["gateway", "auth"],
   ["auth", "service"],
@@ -239,7 +253,7 @@ export const architectureEdges = [
 ];
 
 // AI & LLM section: grounded in the real GRC Platform "AI-powered guidelines" feature.
-export const aiExperience = {
+export const aiExperience: AiExperience = {
   intro:
     "The GRC Platform's guideline engine uses the Gemini API and LangChain to help teams turn raw compliance requirements into structured, actionable guidance, the backend equivalent of a well-organized filing system that also happens to read the filings for you.",
   points: [
@@ -250,7 +264,7 @@ export const aiExperience = {
 };
 
 // Engineering Journey: only real, confirmed facts. No invented job titles or dates.
-export const journey = [
+export const journey: JourneyStep[] = [
   {
     stage: "Foundations",
     title: "BSc. Computer Science & Information Technology",
@@ -273,7 +287,7 @@ export const journey = [
 
 // Personal projects: built independently, distinct from the client/company
 // case studies above: real public repos, so these link out directly.
-export const personalProjects = [
+export const personalProjects: PersonalProject[] = [
   {
     slug: "bodhya-react",
     title: "Bodhya",
@@ -313,7 +327,7 @@ export const personalProjects = [
 ];
 
 // "Off the clock": personality expressed visually/quietly, not as paragraphs.
-export const personalityItems = [
+export const personalityItems: PersonalityItem[] = [
   {
     key: "music",
     label: "Music",
@@ -332,7 +346,7 @@ export const personalityItems = [
 ];
 
 // Command palette actions.
-export const commandActions = (helpers) => [
+export const commandActions = (helpers?: CommandActionHelpers): CommandAction[] => [
   { id: "home", label: "Go to Home", section: "top" },
   { id: "about", label: "Go to About", section: "about" },
   { id: "stack", label: "Go to Tech Stack", section: "stack" },

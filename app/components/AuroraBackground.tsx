@@ -8,16 +8,21 @@ import React, { useEffect, useRef } from "react";
  * When `interactive`, a soft glow tracks the pointer via a CSS variable,
  * updated through rAF so it never fires on every raw mousemove event.
  */
-const AuroraBackground = ({ interactive = false, className = "" }) => {
-  const ref = useRef(null);
-  const frame = useRef(null);
+export type AuroraBackgroundProps = {
+  interactive?: boolean;
+  className?: string;
+};
+
+const AuroraBackground = ({ interactive = false, className = "" }: AuroraBackgroundProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const frame = useRef<number | null>(null);
 
   useEffect(() => {
     if (!interactive) return;
     const el = ref.current;
     if (!el) return;
 
-    const handleMove = (e) => {
+    const handleMove = (e: MouseEvent) => {
       if (frame.current) return;
       frame.current = requestAnimationFrame(() => {
         const rect = el.getBoundingClientRect();

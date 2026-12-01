@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import type { ChangeEvent, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { commandActions } from "@/app/data/portfolioData";
+import type { CommandAction } from "@/app/types/content";
 
-const scrollToSection = (id) => {
+const scrollToSection = (id: string) => {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth" });
 };
@@ -26,11 +28,13 @@ const downloadResume = () => {
 
 // Mounted only while the palette is open, so query/activeIndex always start
 // fresh on each open: no reset-on-prop-change effect needed.
-const PaletteDialog = ({ onClose }) => {
+type PaletteDialogProps = { onClose: () => void };
+
+const PaletteDialog = ({ onClose }: PaletteDialogProps) => {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [copyState, setCopyState] = useState("idle");
-  const inputRef = useRef(null);
+  const [copyState, setCopyState] = useState<"idle" | "copied">("idle");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const copyEmail = () => {
     navigator.clipboard?.writeText("rohankarmacharya.biz@gmail.com").then(() => {
@@ -47,7 +51,7 @@ const PaletteDialog = ({ onClose }) => {
     return actions.filter((a) => a.label.toLowerCase().includes(q));
   }, [actions, query]);
 
-  const runAction = (action) => {
+  const runAction = (action: CommandAction | undefined) => {
     if (!action) return;
     if (action.section) scrollToSection(action.section);
     else if (action.href) window.open(action.href, "_blank", "noopener,noreferrer");
@@ -59,12 +63,12 @@ const PaletteDialog = ({ onClose }) => {
     inputRef.current?.focus();
   }, []);
 
-  const handleQueryChange = (e) => {
+  const handleQueryChange = (e: ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);
     setActiveIndex(0);
   };
 
-  const handleKeyDown = (e) => {
+  const handleKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActiveIndex((i) => Math.min(i + 1, filtered.length - 1));
@@ -147,7 +151,7 @@ const CommandPalette = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onKeydown = (e) => {
+    const onKeydown = (e: KeyboardEvent) => {
       const isMeta = e.metaKey || e.ctrlKey;
       if (isMeta && e.key.toLowerCase() === "k") {
         e.preventDefault();

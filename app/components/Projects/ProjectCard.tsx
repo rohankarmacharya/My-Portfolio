@@ -1,4 +1,5 @@
 import React from "react";
+import type { ComponentType } from "react";
 import { motion } from "motion/react";
 import { fadeUp, stagger, viewport } from "../motionVariants";
 import VisualFrame from "./visuals/VisualFrame";
@@ -7,8 +8,9 @@ import SchoolErpVisual from "./visuals/SchoolErpVisual";
 import TiggVisual from "./visuals/TiggVisual";
 import RbCommerceVisual from "./visuals/RbCommerceVisual";
 import AatmaVedaVisual from "./visuals/AatmaVedaVisual";
+import type { Project, ProjectVisualKey } from "@/app/types/content";
 
-const VISUALS = {
+const VISUALS: Record<ProjectVisualKey, ComponentType> = {
   grc: GrcVisual,
   "school-erp": SchoolErpVisual,
   tigg: TiggVisual,
@@ -16,7 +18,14 @@ const VISUALS = {
   aatmaveda: AatmaVedaVisual,
 };
 
-const ProjectCard = ({ project, index, total, onOpen }) => {
+export type ProjectCardProps = {
+  project: Project;
+  index: number;
+  total: number;
+  onOpen: (project: Project) => void;
+};
+
+const ProjectCard = ({ project, index, total, onOpen }: ProjectCardProps) => {
   const Visual = VISUALS[project.visual];
   const reversed = index % 2 === 1;
 

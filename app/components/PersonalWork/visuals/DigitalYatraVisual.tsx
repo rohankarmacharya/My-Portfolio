@@ -5,12 +5,8 @@ import { motion, useReducedMotion } from "motion/react";
 
 // Himalayan skyline with a pinned destination and a traveling route below:
 // tourism/discovery for Nepal, made literal instead of an abstract map.
-const STOPS = [
-  { x: 26, y: 120 },
-  { x: 82, y: 120 },
-  { x: 138, y: 120 },
-  { x: 178, y: 120 },
-];
+const ORIGIN = { x: 26, y: 120 };
+const STOPS = [ORIGIN, { x: 82, y: 120 }, { x: 138, y: 120 }, { x: 178, y: 120 }];
 
 const routePath = STOPS.map((s, i) => `${i === 0 ? "M" : "L"}${s.x} ${s.y}`).join(" ");
 
@@ -77,12 +73,12 @@ const DigitalYatraVisual = () => {
       {!reduce && (
         <motion.g
           animate={{
-            x: STOPS.map((s) => s.x - STOPS[0].x),
-            y: STOPS.map((s) => s.y - STOPS[0].y),
+            x: STOPS.map((s) => s.x - ORIGIN.x),
+            y: STOPS.map((s) => s.y - ORIGIN.y),
           }}
           transition={{ duration: 4.5, repeat: Infinity, repeatDelay: 0.6, ease: "easeInOut" }}
         >
-          <path d={`M${STOPS[0].x} ${STOPS[0].y - 7} l5 7 l-5 7 l-2 -7 Z`} fill="var(--color-accent-2)" />
+          <path d={`M${ORIGIN.x} ${ORIGIN.y - 7} l5 7 l-5 7 l-2 -7 Z`} fill="var(--color-accent-2)" />
         </motion.g>
       )}
     </>

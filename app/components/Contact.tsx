@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import type { FormEvent } from "react";
 import Image from "next/image";
 import { assets } from "@/assets/assets";
 import { motion } from "motion/react";
@@ -9,7 +10,7 @@ import MagneticButton from "./MagneticButton";
 import AuroraBackground from "./AuroraBackground";
 
 const Contact = () => {
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
   };
 

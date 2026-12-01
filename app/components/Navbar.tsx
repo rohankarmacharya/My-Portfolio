@@ -25,14 +25,16 @@ const Navbar = () => {
   const [active, setActive] = useState("top");
   const isDark = useIsDarkMode();
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
   };
 
   useEffect(() => {
-    const sections = NAV_LINKS.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    const sections = NAV_LINKS.map(({ id }) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
     // A section's own intersection-crossing events go quiet while the user
     // sits inside it (especially a short one), which starves an
     // IntersectionObserver-entries approach into showing a stale neighbor.

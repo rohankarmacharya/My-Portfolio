@@ -4,11 +4,9 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 // Catalog -> cart -> order flow: commerce request path, abstracted.
-const STOPS = [
-  { x: 40, y: 75, label: "Catalog" },
-  { x: 100, y: 75, label: "Cart" },
-  { x: 160, y: 75, label: "Order" },
-];
+const CATALOG = { x: 40, y: 75, label: "Catalog" };
+const ORDER = { x: 160, y: 75, label: "Order" };
+const STOPS = [CATALOG, { x: 100, y: 75, label: "Cart" }, ORDER];
 
 const RbCommerceVisual = () => {
   const reduce = useReducedMotion();
@@ -16,10 +14,10 @@ const RbCommerceVisual = () => {
   return (
     <>
       <line
-        x1={STOPS[0].x}
-        y1={STOPS[0].y}
-        x2={STOPS[2].x}
-        y2={STOPS[2].y}
+        x1={CATALOG.x}
+        y1={CATALOG.y}
+        x2={ORDER.x}
+        y2={ORDER.y}
         stroke="var(--color-border)"
         strokeWidth="1.5"
       />
@@ -30,7 +28,7 @@ const RbCommerceVisual = () => {
               key={i}
               r="3.5"
               fill="var(--color-accent)"
-              animate={{ cx: [STOPS[0].x, STOPS[2].x], cy: STOPS[0].y }}
+              animate={{ cx: [CATALOG.x, ORDER.x], cy: CATALOG.y }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: i * 1.1 }}
             />
           ),

@@ -43,6 +43,7 @@ const Hero = () => {
       <div className="absolute inset-0 -z-10 hidden md:block" aria-hidden="true">
         {heroFloatingTags.map((tag, i) => {
           const pos = FLOAT_POSITIONS[i % FLOAT_POSITIONS.length];
+          if (!pos) return null;
           return (
             <motion.span
               key={tag}
