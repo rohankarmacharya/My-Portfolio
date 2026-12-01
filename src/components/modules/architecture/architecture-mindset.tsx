@@ -3,8 +3,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import React from "react";
 
+import Section from "@/components/shared/layout/section";
 import { architectureNodes, architectureEdges } from "@/content/portfolio-data";
-import { fadeUp, drawPath, stagger, viewport } from "@/lib/motion/variants";
+import { fadeUp, drawPath, stagger, revealOnScroll } from "@/lib/motion/variants";
 
 const POSITIONS = {
   client: { x: 60, y: 150 },
@@ -19,11 +20,9 @@ const ArchitectureMindset = () => {
   const reduce = useReducedMotion();
 
   return (
-    <div className="w-full scroll-mt-20 overflow-hidden bg-bg-soft px-[6%] py-24 sm:px-[12%]">
+    <Section tone="soft" className="overflow-hidden">
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mb-2 text-center font-mono text-sm tracking-[0.2em] text-accent uppercase"
       >
@@ -31,9 +30,7 @@ const ArchitectureMindset = () => {
       </motion.p>
 
       <motion.h2
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="text-center text-4xl font-semibold tracking-tight sm:text-5xl"
       >
@@ -41,9 +38,7 @@ const ArchitectureMindset = () => {
       </motion.h2>
 
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mx-auto mt-5 mb-16 max-w-xl text-center text-fg-muted"
       >
@@ -51,13 +46,7 @@ const ArchitectureMindset = () => {
         something, a service boundary, and a data layer that doesn&apos;t get hit more than it needs to.
       </motion.p>
 
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
-        variants={stagger(0.15)}
-        className="mx-auto max-w-4xl"
-      >
+      <motion.div {...revealOnScroll} variants={stagger(0.15)} className="mx-auto max-w-4xl">
         <svg viewBox="0 0 760 260" className="h-auto w-full overflow-visible">
           {architectureEdges.map(([from, to]) => {
             const a = POSITIONS[from];
@@ -145,7 +134,7 @@ const ArchitectureMindset = () => {
           })}
         </svg>
       </motion.div>
-    </div>
+    </Section>
   );
 };
 

@@ -4,8 +4,9 @@ import { motion } from "motion/react";
 import dynamic from "next/dynamic";
 import React, { useState } from "react";
 
+import Section from "@/components/shared/layout/section";
 import { projects } from "@/content/portfolio-data";
-import { fadeUp, viewport } from "@/lib/motion/variants";
+import { fadeUp, revealOnScroll } from "@/lib/motion/variants";
 import type { Project } from "@/types/content";
 
 import ProjectCard from "./project-card";
@@ -16,11 +17,9 @@ const ProjectsSection = () => {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <div id="work" className="w-full scroll-mt-20 px-[6%] py-24 sm:px-[12%]">
+    <Section id="work">
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mb-2 text-center font-mono text-sm tracking-[0.2em] text-accent uppercase"
       >
@@ -28,9 +27,7 @@ const ProjectsSection = () => {
       </motion.p>
 
       <motion.h2
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="text-center text-4xl font-semibold tracking-tight sm:text-5xl"
       >
@@ -38,9 +35,7 @@ const ProjectsSection = () => {
       </motion.h2>
 
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mx-auto mt-5 mb-6 max-w-2xl text-center text-fg-muted"
       >
@@ -61,7 +56,7 @@ const ProjectsSection = () => {
       </div>
 
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
-    </div>
+    </Section>
   );
 };
 

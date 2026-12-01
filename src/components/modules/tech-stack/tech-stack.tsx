@@ -3,8 +3,9 @@
 import { motion, useInView, useReducedMotion } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
 
+import Section from "@/components/shared/layout/section";
 import { techStack, stats } from "@/content/portfolio-data";
-import { fadeUp, scaleIn, stagger, viewport } from "@/lib/motion/variants";
+import { fadeUp, scaleIn, stagger, revealOnScroll } from "@/lib/motion/variants";
 import type { TechItem } from "@/types/content";
 
 type AnimatedCounterProps = { value: number; suffix?: string };
@@ -60,11 +61,9 @@ const Chip = ({ name, icon: Icon }: TechItem) => (
 
 const TechStack = () => {
   return (
-    <div id="stack" className="w-full scroll-mt-20 bg-bg-soft px-[6%] py-24 sm:px-[12%]">
+    <Section id="stack" tone="soft">
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mb-2 text-center font-mono text-sm tracking-[0.2em] text-accent uppercase"
       >
@@ -72,9 +71,7 @@ const TechStack = () => {
       </motion.p>
 
       <motion.h2
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="text-center text-4xl font-semibold tracking-tight sm:text-5xl"
       >
@@ -83,9 +80,7 @@ const TechStack = () => {
 
       {/* Stats strip */}
       <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={stagger(0.1)}
         className="mx-auto mt-14 mb-20 grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-4"
       >
@@ -102,13 +97,7 @@ const TechStack = () => {
       {/* Category groups */}
       <div className="mx-auto flex max-w-5xl flex-col gap-10">
         {techStack.map((group) => (
-          <motion.div
-            key={group.category}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewport}
-            variants={stagger(0.06)}
-          >
+          <motion.div key={group.category} {...revealOnScroll} variants={stagger(0.06)}>
             <motion.h3
               variants={fadeUp}
               className="mb-4 font-mono text-sm tracking-[0.15em] text-fg-muted uppercase"
@@ -123,7 +112,7 @@ const TechStack = () => {
           </motion.div>
         ))}
       </div>
-    </div>
+    </Section>
   );
 };
 

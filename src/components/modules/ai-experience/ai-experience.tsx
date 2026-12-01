@@ -5,8 +5,9 @@ import React from "react";
 import type { IconType } from "react-icons";
 import { SiGooglegemini, SiLangchain } from "react-icons/si";
 
+import Section from "@/components/shared/layout/section";
 import { aiExperience } from "@/content/portfolio-data";
-import { fadeUp, stagger, scaleIn, viewport } from "@/lib/motion/variants";
+import { fadeUp, stagger, scaleIn, viewport, revealOnScroll } from "@/lib/motion/variants";
 
 const ICONS: Record<string, IconType> = { "Gemini API": SiGooglegemini, LangChain: SiLangchain };
 
@@ -40,9 +41,9 @@ const PromptFlow = () => {
 
 const AIExperience = () => {
   return (
-    <div className="w-full scroll-mt-20 px-[6%] py-24 sm:px-[12%]">
+    <Section>
       <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-14 lg:grid-cols-2">
-        <motion.div initial="hidden" whileInView="show" viewport={viewport} variants={stagger(0.12)}>
+        <motion.div {...revealOnScroll} variants={stagger(0.12)}>
           <motion.p
             variants={fadeUp}
             className="mb-2 font-mono text-sm tracking-[0.2em] text-accent uppercase"
@@ -78,7 +79,7 @@ const AIExperience = () => {
 
         <PromptFlow />
       </div>
-    </div>
+    </Section>
   );
 };
 

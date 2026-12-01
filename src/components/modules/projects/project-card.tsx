@@ -8,7 +8,7 @@ import RbCommerceVisual from "@/components/modules/projects/visuals/rb-commerce-
 import SchoolErpVisual from "@/components/modules/projects/visuals/school-erp-visual";
 import TiggVisual from "@/components/modules/projects/visuals/tigg-visual";
 import VisualFrame from "@/components/shared/visual-frame";
-import { fadeUp, stagger, viewport } from "@/lib/motion/variants";
+import { fadeUp, stagger, revealOnScroll } from "@/lib/motion/variants";
 import type { Project, ProjectVisualKey } from "@/types/content";
 
 const VISUALS: Record<ProjectVisualKey, ComponentType> = {
@@ -32,9 +32,7 @@ const ProjectCard = ({ project, index, total, onOpen }: ProjectCardProps) => {
 
   return (
     <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={viewport}
+      {...revealOnScroll}
       variants={stagger(0.1)}
       className={`flex flex-col ${reversed ? "lg:flex-row-reverse" : "lg:flex-row"} items-center gap-10 border-b border-border py-14 last:border-b-0 lg:gap-16`}
     >

@@ -24,6 +24,12 @@ export const stagger = (staggerChildren = 0.12, delayChildren = 0): Variants => 
 
 export const viewport = { once: true, amount: 0.3 };
 
+/**
+ * Spread onto a motion element so its `hidden` to `show` variants play once, when it first
+ * scrolls into view: `<motion.h2 {...revealOnScroll} variants={fadeUp}>`.
+ */
+export const revealOnScroll = { initial: "hidden", whileInView: "show", viewport } as const;
+
 // Used by the architecture node-graph to draw SVG paths on reveal.
 export const drawPath: Variants = {
   hidden: { pathLength: 0, opacity: 0 },

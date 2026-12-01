@@ -3,8 +3,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import React from "react";
 
+import Section from "@/components/shared/layout/section";
 import { personalityItems } from "@/content/portfolio-data";
-import { fadeUp, stagger, viewport } from "@/lib/motion/variants";
+import { fadeUp, stagger, revealOnScroll } from "@/lib/motion/variants";
 
 const Waveform = () => {
   const reduce = useReducedMotion();
@@ -80,11 +81,9 @@ const MOTIFS = { music: Waveform, cinematography: Aperture, fragrance: ScentWisp
 
 const Personality = () => {
   return (
-    <div className="w-full scroll-mt-20 px-[6%] py-20 sm:px-[12%]">
+    <Section compact>
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mb-10 text-center font-mono text-sm tracking-[0.2em] text-fg-muted uppercase"
       >
@@ -92,9 +91,7 @@ const Personality = () => {
       </motion.p>
 
       <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={stagger(0.12)}
         className="mx-auto grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-3"
       >
@@ -116,7 +113,7 @@ const Personality = () => {
           );
         })}
       </motion.div>
-    </div>
+    </Section>
   );
 };
 

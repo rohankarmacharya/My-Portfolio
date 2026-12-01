@@ -5,9 +5,10 @@ import BarcodeVisual from "@/components/modules/personal-projects/visuals/barcod
 import BodhyaVisual from "@/components/modules/personal-projects/visuals/bodhya-visual";
 import DigitalYatraVisual from "@/components/modules/personal-projects/visuals/digital-yatra-visual";
 import SujhavMitraVisual from "@/components/modules/personal-projects/visuals/sujhav-mitra-visual";
+import Section from "@/components/shared/layout/section";
 import VisualFrame from "@/components/shared/visual-frame";
 import { personalProjects } from "@/content/portfolio-data";
-import { fadeUp, stagger, viewport } from "@/lib/motion/variants";
+import { fadeUp, stagger, revealOnScroll } from "@/lib/motion/variants";
 
 const VISUALS = {
   bodhya: BodhyaVisual,
@@ -18,11 +19,9 @@ const VISUALS = {
 
 const PersonalProjects = () => {
   return (
-    <div id="personal" className="w-full scroll-mt-20 px-[6%] py-20 sm:px-[12%]">
+    <Section id="personal" compact>
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mb-2 text-center font-mono text-sm tracking-[0.2em] text-fg-muted uppercase"
       >
@@ -30,9 +29,7 @@ const PersonalProjects = () => {
       </motion.p>
 
       <motion.h2
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mb-3 text-center text-2xl font-semibold tracking-tight sm:text-3xl"
       >
@@ -40,9 +37,7 @@ const PersonalProjects = () => {
       </motion.h2>
 
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mx-auto mb-12 max-w-xl text-center text-sm text-fg-muted"
       >
@@ -51,9 +46,7 @@ const PersonalProjects = () => {
       </motion.p>
 
       <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={stagger(0.1)}
         className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2"
       >
@@ -111,7 +104,7 @@ const PersonalProjects = () => {
           );
         })}
       </motion.div>
-    </div>
+    </Section>
   );
 };
 

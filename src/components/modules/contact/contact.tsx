@@ -7,8 +7,9 @@ import type { FormEvent } from "react";
 
 import { assets } from "@/assets/assets";
 import AuroraBackground from "@/components/shared/aurora-background";
+import Section from "@/components/shared/layout/section";
 import MagneticButton from "@/components/shared/motion/magnetic-button";
-import { fadeUp, viewport } from "@/lib/motion/variants";
+import { fadeUp, revealOnScroll } from "@/lib/motion/variants";
 
 const Contact = () => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -16,10 +17,10 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="relative w-full scroll-mt-20 overflow-hidden px-[6%] py-24 sm:px-[12%]">
+    <Section id="contact" className="relative overflow-hidden">
       <AuroraBackground className="opacity-70" />
 
-      <motion.div className="mx-auto max-w-3xl" initial="hidden" whileInView="show" viewport={viewport}>
+      <motion.div className="mx-auto max-w-3xl" {...revealOnScroll}>
         <motion.p
           variants={fadeUp}
           className="mb-2 text-center font-mono text-sm tracking-[0.2em] text-accent uppercase"
@@ -131,7 +132,7 @@ const Contact = () => {
           </a>
         </motion.div>
       </motion.div>
-    </section>
+    </Section>
   );
 };
 

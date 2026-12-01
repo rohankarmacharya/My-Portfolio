@@ -3,16 +3,15 @@ import Image from "next/image";
 import React from "react";
 
 import { assets } from "@/assets/assets";
+import Section from "@/components/shared/layout/section";
 import { philosophyPrinciples } from "@/content/portfolio-data";
-import { fadeUp, scaleIn, stagger, viewport } from "@/lib/motion/variants";
+import { fadeUp, scaleIn, stagger, revealOnScroll } from "@/lib/motion/variants";
 
 const About = () => {
   return (
-    <div id="about" className="w-full scroll-mt-20 px-[6%] py-24 sm:px-[12%]">
+    <Section id="about">
       <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="mb-2 text-center font-mono text-sm tracking-[0.2em] text-accent uppercase"
       >
@@ -20,9 +19,7 @@ const About = () => {
       </motion.p>
 
       <motion.h2
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={fadeUp}
         className="text-center text-4xl font-semibold tracking-tight sm:text-5xl"
       >
@@ -30,9 +27,7 @@ const About = () => {
       </motion.h2>
 
       <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={stagger(0.15)}
         className="mt-16 mb-20 flex w-full flex-col items-center gap-16 lg:flex-row lg:gap-20"
       >
@@ -100,9 +95,7 @@ const About = () => {
 
       {/* Philosophy cards */}
       <motion.ul
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
+        {...revealOnScroll}
         variants={stagger(0.1)}
         className="grid grid-cols-1 gap-5 sm:grid-cols-2"
       >
@@ -121,7 +114,7 @@ const About = () => {
           </motion.li>
         ))}
       </motion.ul>
-    </div>
+    </Section>
   );
 };
 

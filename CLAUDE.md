@@ -5,7 +5,7 @@ Conventions are adapted from the SBR Success frontend, translated from a monorep
 
 > **Migration status:** the repo is being migrated to these conventions step by step. Code that hasn't been migrated yet may not follow them. Every new file and every file you touch must follow them. Don't migrate files you have no other reason to touch.
 >
-> **Done so far:** all source is TypeScript (strict, no `any`); everything lives under `src/`; files are layered into `components/shared`, `components/modules/<feature>`, `content/`, `hooks/`, `lib/` and `types/` with kebab-case names; import order, the no-`../` rule and the layer boundaries are enforced by ESLint. **Not done yet:** `components/ui` primitives and the shared components from the registry (most are still duplicated inline), splitting `content/portfolio-data.ts` into per-module files and moving inline copy into it, and the server/client split of `page.tsx`.
+> **Done so far:** all source is TypeScript (strict, no `any`); everything lives under `src/`; files are layered into `components/shared`, `components/modules/<feature>`, `content/`, `hooks/`, `lib/` and `types/` with kebab-case names; import order, the no-`../` rule and the layer boundaries are enforced by ESLint; shared `Section`, `cn` and `revealOnScroll` are in use. **Not done yet:** `SectionHeading` and the `components/ui` primitives (`Button`, `Badge`, `Card`, ...), whose patterns are still duplicated inline; splitting `content/portfolio-data.ts` into per-module files and moving inline copy into it; and the server/client split of `page.tsx`.
 
 This Next.js version may differ from your training data. Before using a Next API you're unsure of, read the matching guide in `node_modules/next/dist/docs/`.
 
@@ -79,9 +79,9 @@ src/
   app/                 # routes only: layout.tsx, page.tsx, opengraph-image.tsx, globals.css, robots.ts, sitemap.ts
   components/
     ui/                # primitives: Button, IconButton, Badge, Card, Eyebrow, Input, Label, Textarea, Dialog, icons
-    shared/            # composites built from ui/, used by 2+ modules: Section, SectionHeading, Reveal, Logo, ...
+    shared/            # composites built from ui/, used by 2+ modules: Section, SectionHeading, Logo, ...
       layout/          # Section and other page-structure pieces
-      motion/          # Reveal, RevealItem, AnimatedCard, MagneticButton
+      motion/          # MagneticButton, AnimatedCard
     modules/           # feature code: one folder per page section. Nothing in ui/ or shared/ may import it.
       site/            # navbar, footer, command palette, scroll progress, theme toggle
       hero/  about/  tech-stack/  projects/  architecture/  ai-experience/
@@ -148,13 +148,15 @@ Keep this list current. When you add a primitive or shared component, add a line
 
 **shared/** (default export plus a named `…Props` type)
 
-- _(planned)_ `Section` (`shared/layout/section.tsx`): page band. Props: `id`, `tone` `default | soft`, `spacing` `md | lg`, plus `<section>` props.
+- `Section` (`shared/layout/section.tsx`): full-width `<section>` band with the site gutter and `scroll-mt-20`. Props: `tone` `default | soft`, `compact`, plus `<section>` props (`id` makes it a nav anchor, `className` for extras like `overflow-hidden`). Server-safe.
 - _(planned)_ `SectionHeading` (`shared/section-heading.tsx`): eyebrow, `h2` and description. Props API to be agreed before it is built.
-- _(planned)_ `Reveal` / `RevealItem` (`shared/motion/reveal.tsx`): scroll-reveal wrappers. Props: `variant`, `stagger`, `delayChildren`, `as`.
+- `revealOnScroll` (`lib/motion/variants.ts`, a constant, not a component): `<motion.h2 {...revealOnScroll} variants={fadeUp}>` plays the `hidden` to `show` variants once, when the element scrolls into view. It replaced a planned `Reveal` wrapper, because it is only three props and a wrapper would need polymorphic typing for `p`, `h2`, `div` and `ul`.
 - _(planned)_ `AnimatedCard` (`shared/motion/animated-card.tsx`): `Card` that takes part in a reveal stagger and lifts on hover.
-- _(planned)_ `MagneticButton` (`shared/motion/magnetic-button.tsx`): `Button` with a cursor pull, `strength`. Disabled under reduced motion.
+- `MagneticButton` (`shared/motion/magnetic-button.tsx`): a button or link (`as="a"`) with a cursor pull. Props: `as`, `strength`, plus the button or anchor props. Disabled under reduced motion. Becomes a wrapper around `Button` once that exists.
 - _(planned)_ `Overlay` (`shared/overlay.tsx`): animated dialog shell (backdrop + panel) over `ui/dialog`, using Radix `forceMount` with `AnimatePresence`, so each overlay keeps its own enter and exit animation.
-- _(planned)_ `AuroraBackground`, `VisualFrame`, `Logo`, `SocialLinks`, `FormField`.
+- `AuroraBackground` (`shared/aurora-background.tsx`): ambient blurred background. Props: `interactive`, `className`.
+- `VisualFrame` (`shared/visual-frame.tsx`): glass frame around a 200x150 SVG. Props: `children`, `className`, `aspect`.
+- _(planned)_ `Logo`, `SocialLinks`, `FormField`.
 
 ## Writing components
 
@@ -195,13 +197,7 @@ export type SectionHeadingProps = {
   eyebrow: ReactNode;
   title?: ReactNode;
   description?: ReactNode;
-  align?: "center" | "left";
-  size?: "sm" | "md" | "lg";
-  /** `self`: each line reveals on its own scroll. `inherit`: a parent `Reveal` drives the stagger. */
-  reveal?: "self" | "inherit";
   className?: string;
-  titleClassName?: string;
-  descriptionClassName?: string;
 };
 
 export default function SectionHeading({ eyebrow, title, align = "center", size = "lg", ...rest }: SectionHeadingProps) {
@@ -214,7 +210,7 @@ Rules:
 - **Composition over configuration.** Pass content as `children` or `ReactNode` props (`title`, `action`, `footer`). Don't add a boolean prop per caller.
 - **No feature knowledge in `ui/` or `shared/`.** No `isProjectModal`-style props. If one caller needs something special, it passes a `className` or a slot.
 - **`className` always merges last** through `cn(...)`, so callers can override. Never build classes with template literals inside `cn`.
-- **Polymorphism** uses `asChild` (Radix `Slot`) on primitives, e.g. `<Button asChild><a href="…">…</a></Button>`. Use `as` only on motion wrappers (`Reveal as="ul"`).
+- **Polymorphism** uses `asChild` (Radix `Slot`) on primitives, e.g. `<Button asChild><a href="…">…</a></Button>`. Use `as` only on motion wrappers (`MagneticButton as="a"`).
 - **Lookups** for per-item components (project visuals) go in a typed registry, `Record<ProjectVisualKey, ComponentType>`, in that module's `visuals/index.ts`.
 - **Icons:** an icon used in 2+ places lives in `ui/icons.tsx`. A single-use icon may stay inline in its component or come from `react-icons`. Never paste a second copy of an existing icon's path.
 - **Accessibility:** decorative SVGs are `aria-hidden`; icon-only controls need `aria-label`; overlays use `Overlay` / `ui/dialog`, never a hand-rolled `fixed inset-0` backdrop.
@@ -223,7 +219,7 @@ Rules:
 
 - **`app/page.tsx` and `app/layout.tsx` are server components.** Never put `"use client"` on a route file.
 - Sections are server components by default. Add `"use client"` only on the smallest component that needs state, effects, event handlers, browser APIs, or `motion` hooks (`useReducedMotion`, `useScroll`, …). Name these files for what they do (`rotating-line.tsx`, `animated-counter.tsx`, `contact-form.tsx`).
-- Server components pass static markup into client wrappers through `children` (e.g. a server section renders `<Reveal>` around static text).
+- Server components pass static markup into client wrappers through `children` (e.g. a server section renders a client wrapper around static text).
 - Content imports (`@/content/*`) happen in server components where possible. Pass plain serializable props to client components; never pass functions or component types across the boundary.
 
 ## Naming
