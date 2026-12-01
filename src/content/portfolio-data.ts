@@ -287,15 +287,6 @@ export const journey: JourneyStep[] = [
 // case studies above: real public repos, so these link out directly.
 export const personalProjects: PersonalProject[] = [
   {
-    slug: "bodhya-react",
-    title: "Bodhya",
-    description:
-      "An e-commerce storefront for Bodhya, my self-owned apparel brand: product browsing, cart, and checkout.",
-    stack: ["React"],
-    link: "https://github.com/rohankarmacharya/Bodhya-React",
-    visual: "bodhya",
-  },
-  {
     slug: "sujhavmitra",
     title: "SujhavMitra",
     description:
@@ -303,6 +294,15 @@ export const personalProjects: PersonalProject[] = [
     stack: ["React", "Python", "Flask"],
     link: "https://github.com/rohankarmacharya/SujhavMitra",
     visual: "sujhavmitra",
+  },
+  {
+    slug: "bodhya-react",
+    title: "Bodhya",
+    description:
+      "An e-commerce storefront for Bodhya, my self-owned apparel brand: product browsing, cart, and checkout.",
+    stack: ["React"],
+    link: "https://github.com/rohankarmacharya/Bodhya-React",
+    visual: "bodhya",
   },
   {
     slug: "barcode-pdf417-reader",
