@@ -1,39 +1,91 @@
-# Portfolio — conventions
+# Portfolio: conventions
 
 Single-page Next.js 16 (App Router) portfolio. React 19, Tailwind CSS v4, `motion`, TypeScript (strict).
 Conventions are adapted from the SBR Success frontend, translated from a monorepo to a single app, with that repo's inconsistencies resolved (see "Deliberate differences from SBR Success" at the end).
 
 > **Migration status:** the repo is being migrated to these conventions step by step. Code that hasn't been migrated yet may not follow them. Every new file and every file you touch must follow them. Don't migrate files you have no other reason to touch.
+>
+> **Done so far:** all source is TypeScript (strict, no `any`), and everything lives under `src/` with `@/*` → `./src/*`. **Not done yet:** moving files into `components/ui`, `components/shared` and `modules/<feature>`, the `content/` data layer, kebab-case file names, `import/order` and boundary lint rules, and the server/client split of `page.tsx`. Files still sit in `src/app/components/*`, `src/app/data/portfolioData.ts` and `src/app/types/content.ts`.
 
 This Next.js version may differ from your training data. Before using a Next API you're unsure of, read the matching guide in `node_modules/next/dist/docs/`.
 
+## Ground rules
+
+These override everything else in this file. The sections below give the detail for each one.
+
+1. **SBR Success is read-only.** The repo at `~/Documents/sbr-stats-monorepo` is a reference only. Never write, edit, create or delete anything there, and never run anything in it: no `git`, `npm`, `make`, scripts, tests or builds, not even read-only commands. Only read its files.
+2. **TypeScript only, no `any`.** Every new file is `.ts` or `.tsx`, and every `.js`/`.jsx` file you touch is converted. The type `any` is never allowed: not written, not cast to, not hidden behind `eslint-disable`. See [TypeScript](#typescript).
+3. **American English everywhere:** UI copy, `aria-label`/`alt` text, code identifiers, comments, docs and commit messages. Examples: color, behavior, center, optimize, organization, favorite, traveling, gray. Keep the accent in "résumé" in user-facing copy. Write `resume` in file names and identifiers.
+4. **No em dashes, anywhere.** Never use the em dash character (U+2014) in code, comments, UI copy, metadata, docs, Markdown, commit messages or replies. Rewrite the sentence instead:
+   - a colon introduces an explanation or a list (`Floating tech badges: decorative, hidden from screen readers`);
+   - a comma or parentheses set off an aside;
+   - a period splits two thoughts into two sentences;
+   - page titles use a pipe (`Name | Role`);
+   - an empty table cell says `n/a` or `none`.
+     A hyphen is fine inside compound words (`load-bearing`), and an en dash is only for numeric ranges (`24–48 hours`).
+5. **Consistency at every level.**
+   - Repo: the same folder layout, naming, export style, file shape and patterns everywhere.
+   - UI: the same tokens, type scale, spacing, radii, motion and interaction states everywhere.
+   - When an existing pattern already solves the problem, follow it, even if you'd do it differently.
+   - If a pattern itself is wrong, raise it and change every instance together. Never fork a one-off.
+6. **No redundancy.**
+   - Each piece of logic, markup pattern, copy string, constant and type is defined once and reused.
+   - Before writing anything, search for an existing implementation.
+   - Duplicates found while working get reported, not copied.
+7. **Use shared components.**
+   - Build UI from `ui/` primitives and `shared/` composites. Check the [registry](#shared-components-and-primitives-registry) first.
+   - If nothing fits, extend an existing component with a variant or prop.
+   - Create a new shared component only when a pattern is used in 2+ places (the 2+ rule), and add it to the registry.
+8. **UI follows the component layers.** Every piece of UI lives in its layer: `components/ui/` → `components/shared/` → `modules/<feature>/` → `app/`. Each layer imports only from the layers below it. Modules compose primitives and composites instead of re-styling raw elements that a primitive already covers (no hand-built buttons, cards, badges or overlays). See [Component layers](#component-layers).
+
+There is no API or database layer in this repo, so there are no rules for them.
+
 ## Commands
 
-```bash
-npm run dev          # local dev server
-npm run lint         # ESLint (includes import order, layer boundaries, no-explicit-any)
-npm run typecheck    # tsc --noEmit
-npm run format       # Prettier write
-npm run build        # production build
-npm run check        # lint + typecheck + format:check + build. Run before every commit.
-```
+**Run every project command through `make <target>`.** Run `make` on its own for the list; the `Makefile` is the source of truth, so the list isn't repeated here.
 
-A change is done only when `npm run check` passes.
+- Never run tools directly (`npx eslint`, `npx next`, `npx prettier`, `npx tsc`), so every session and machine uses the same command and flags.
+- Each target delegates to an npm script in `package.json`, which stays the single definition of the command (Vercel and CI call the npm scripts). To add a command: add the npm script, then a Makefile target and a `help` line for it. Never one without the other.
+- Targets that need dependencies reinstall them from the lockfile when `package-lock.json` changed.
+- **A change is done only when `make check` passes.**
+
+## Git workflow
+
+- **Claude never runs `git add`, `git commit`, `git push`, or anything that rewrites history** (`reset`, `rebase`, `commit --amend`, `merge`). It doesn't switch branches either. The owner stages, commits and pushes every change.
+- Claude leaves its changes uncommitted in the working tree. When a change is done, it ends with a suggested commit message that passes the commit-msg hook (see "Commit messages" below), e.g. `refactor: extract section heading and replace 9 inline headings`.
+
+### Commit messages
+
+Husky runs `commitlint` on every commit (`commitlint.config.mjs`). A message that breaks a rule is rejected, so write it correctly the first time:
+
+- **One line, under 100 characters.** No body, no footer.
+- **Form:** `type: subject` or `type(scope): subject`. Types: `feat`, `fix`, `refactor`, `chore`, `style`, `docs`, `test`, `perf`, `build`, `ci`, `revert`.
+- **All lowercase.** Letters, digits and single spaces only, plus these symbols: the colon after the type, and comma, semicolon and hyphen in the subject. A hyphen is also fine in the scope (`feat(tech-stack): ...`).
+- **No other symbols:** no periods, parentheses in the subject, quotes, `&`, `!`, underscores, slashes or non-ASCII letters. Spell versions without dots (`update next to 16 4 6`).
+- The subject starts and ends with a letter or digit. Use imperative mood ("add", not "added").
+- Merge and revert messages that git writes itself are exempt.
+
+### Git hooks (husky)
+
+- **`commit-msg`:** runs the rules above.
+- **`pre-push`:** runs `make check` (lint, format check and production build). A push is blocked when any of them fails. Fix the cause. Never bypass with `--no-verify`.
+- Hooks install on `npm install`/`npm ci` through the `prepare` script.
+- Before editing, check the current branch (`git branch --show-current`). If it isn't the branch agreed for the task, say so before making changes.
 
 ## Folder structure
 
 ```text
 src/
-  app/                 # routes only: layout.tsx, page.tsx, opengraph-image.tsx, robots.ts, sitemap.ts
-  components/
+  app/                 # routes only: layout.tsx, page.tsx, opengraph-image.tsx, globals.css, robots.ts, sitemap.ts
+  components/          # SHARED ONLY: anything in here can be used by any module. No feature code.
     ui/                # primitives: Button, IconButton, Badge, Card, Eyebrow, Input, Label, Textarea, Dialog, icons
     shared/            # composites built from ui/, used by 2+ modules: Section, SectionHeading, Reveal, Logo, ...
       layout/          # Section and other page-structure pieces
       motion/          # Reveal, RevealItem, AnimatedCard, MagneticButton
-    modules/           # one folder per page section (feature)
-      site/            # navbar, footer, command palette, scroll progress, theme toggle
-      hero/  about/  tech-stack/  projects/  architecture/  ai-experience/
-      journey/  personal-projects/  personality/  contact/
+  modules/             # feature code: one folder per page section. Never imported by components/.
+    site/              # navbar, footer, command palette, scroll progress, theme toggle
+    hero/  about/  tech-stack/  projects/  architecture/  ai-experience/
+    journey/  personal-projects/  personality/  contact/
   content/             # all portfolio content and site config, typed (projects.ts, site.ts, sections.ts, ...)
   hooks/               # use-*.ts, reusable React hooks
   lib/
@@ -48,28 +100,32 @@ public/                # files served by URL (résumé PDF)
 
 Path alias: `@/*` → `./src/*`. Always import through `@/`. Parent-relative imports (`../`) are banned by lint. Same-folder `./` imports are fine.
 
+**`components/` holds only `ui/` and `shared/`.** If a file is specific to one section, it lives in that section's folder under `modules/`, never in `components/`. That is what makes `components/` mean "safe to reuse anywhere".
+
 ## Component layers
 
-| Layer | Lives in | May import | Must not import |
-| --- | --- | --- | --- |
-| Primitive | `components/ui/` | `lib/`, `types/`, third-party | `shared/`, `modules/`, `content/`, `hooks/` that read app state |
-| Shared composite | `components/shared/` | `ui/`, `lib/`, `hooks/`, `types/` | `modules/`, `content/` (except `site.ts` / `sections.ts`, for components like `SocialLinks`) |
-| Module (feature) | `components/modules/<feature>/` | `ui/`, `shared/`, `lib/`, `hooks/`, `content/`, `types/`, files in its own folder | another module's folder |
-| Route | `app/` | everything | — |
-| `lib/`, `hooks/`, `content/`, `types/` | — | each other and third-party | `components/` |
+| Layer                                  | Lives in             | May import                                                                                              | Must not import                                                                              |
+| -------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Primitive                              | `components/ui/`     | `lib/`, `types/`, third-party                                                                           | `components/shared/`, `modules/`, `content/`, `hooks/` that read app state                   |
+| Shared composite                       | `components/shared/` | `components/ui/`, `lib/`, `hooks/`, `types/`                                                            | `modules/`, `content/` (except `site.ts` / `sections.ts`, for components like `SocialLinks`) |
+| Module (feature)                       | `modules/<feature>/` | `components/ui/`, `components/shared/`, `lib/`, `hooks/`, `content/`, `types/`, files in its own folder | another module's folder                                                                      |
+| Route                                  | `app/`               | everything                                                                                              | none                                                                                         |
+| `lib/`, `hooks/`, `content/`, `types/` | n/a                  | each other and third-party                                                                              | `components/`, `modules/`                                                                    |
 
-ESLint enforces these boundaries. If you need something from another module, it belongs in `shared/` (or `ui/`). Move it there. Don't import across modules.
+ESLint enforces these boundaries. If you need something from another module, it belongs in `components/shared/` (or `components/ui/`). Move it there. Don't import across modules.
 
 **The 2+ rule: a pattern becomes a shared component only when it is used in two or more places.**
+
 - **Used once:** it stays local, either inline or as a file in that module's folder. Don't extract it "for later". Example: the Hero's floating glass tags stay in `modules/hero/`; they are not a `Badge` variant.
 - **Used 2+ times, all inside one module:** extract it as a local component in that module's folder.
-- **Used 2+ times across modules:** extract it to `ui/` (a single element with no app knowledge) or `shared/` (a composite of primitives).
-- When a second module needs a module-local component, move it to `shared/` or `ui/` at that point.
+- **Used 2+ times across modules:** extract it to `components/ui/` (a single element with no app knowledge) or `components/shared/` (a composite of primitives).
+- When a second module needs a module-local component, move it into `components/shared/` or `components/ui/` at that point.
 
 **Deciding the layer:**
+
 - **`ui/`** holds a single styled element or a headless behavior wrapper with no app knowledge. It works anywhere, takes all content through props, and has no data imports.
 - **`shared/`** holds composites of primitives used across modules.
-- **`modules/<feature>/`** holds everything else for that section, including its local building blocks (e.g. `tech-chip.tsx` in `tech-stack/`).
+- **`modules/<feature>/`** (outside `components/`) holds everything else for that section, including its local building blocks (e.g. `tech-chip.tsx` in `tech-stack/`).
 
 **Keep props minimal.** Every prop and every variant value must have at least one current caller. No speculative options ("might need `align="right"` someday"). Add the option in the change that first uses it. Remove a prop or variant when its last caller goes away.
 
@@ -77,26 +133,28 @@ ESLint enforces these boundaries. If you need something from another module, it 
 
 ## Shared components and primitives registry
 
-Keep this list current. When you add a primitive or shared component, add a line here. Entries marked *(planned)* don't exist yet; their props are proposals that get trimmed to their actual callers when built.
+Keep this list current. When you add a primitive or shared component, add a line here. Entries marked _(planned)_ don't exist yet; their props are proposals that get trimmed to their actual callers when built.
 
 **ui/** (named exports, shadcn-style)
-- *(planned)* `Button` (`ui/button.tsx`): `variant` `solid | outline | link`, `size` `sm | md | lg`, `asChild` to render an `<a>`.
-- *(planned)* `IconButton` (`ui/icon-button.tsx`): round icon-only button, `size` `sm | md`; `aria-label` is required by its type.
-- *(planned)* `Badge` (`ui/badge.tsx`): pills and tags, `variant` `outline | accent`, `size` `sm | md`, `mono`.
-- *(planned)* `Card` (`ui/card.tsx`): glass surface, `radius`, `padding`, `interactive` (accent border on hover), `asChild`.
-- *(planned)* `Eyebrow` (`ui/eyebrow.tsx`): small uppercase mono label, `tone` `accent | muted`.
-- *(planned)* `Input`, `Textarea`, `Label` (`ui/input.tsx`, `ui/textarea.tsx`, `ui/label.tsx`).
-- *(planned)* `Dialog*` (`ui/dialog.tsx`): Radix Dialog parts. Provide Escape to close, focus trap, scroll lock and focus return.
-- *(planned)* Icons (`ui/icons.tsx`): only the icons used in 2+ places (`IconArrowRight`, `IconClose`, `IconSearch`). Each takes `ComponentProps<"svg">` and is `aria-hidden` by default.
+
+- _(planned)_ `Button` (`ui/button.tsx`): `variant` `solid | outline | link`, `size` `sm | md | lg`, `asChild` to render an `<a>`.
+- _(planned)_ `IconButton` (`ui/icon-button.tsx`): round icon-only button, `size` `sm | md`; `aria-label` is required by its type.
+- _(planned)_ `Badge` (`ui/badge.tsx`): pills and tags, `variant` `outline | accent`, `size` `sm | md`, `mono`.
+- _(planned)_ `Card` (`ui/card.tsx`): glass surface, `radius`, `padding`, `interactive` (accent border on hover), `asChild`.
+- _(planned)_ `Eyebrow` (`ui/eyebrow.tsx`): small uppercase mono label, `tone` `accent | muted`.
+- _(planned)_ `Input`, `Textarea`, `Label` (`ui/input.tsx`, `ui/textarea.tsx`, `ui/label.tsx`).
+- _(planned)_ `Dialog*` (`ui/dialog.tsx`): Radix Dialog parts. Provide Escape to close, focus trap, scroll lock and focus return.
+- _(planned)_ Icons (`ui/icons.tsx`): only the icons used in 2+ places (`IconArrowRight`, `IconClose`, `IconSearch`). Each takes `ComponentProps<"svg">` and is `aria-hidden` by default.
 
 **shared/** (default export plus a named `…Props` type)
-- *(planned)* `Section` (`shared/layout/section.tsx`): page band. Props: `id`, `tone` `default | soft`, `spacing` `md | lg`, plus `<section>` props.
-- *(planned)* `SectionHeading` (`shared/section-heading.tsx`): eyebrow, `h2` and description. Props API to be agreed before it is built.
-- *(planned)* `Reveal` / `RevealItem` (`shared/motion/reveal.tsx`): scroll-reveal wrappers. Props: `variant`, `stagger`, `delayChildren`, `as`.
-- *(planned)* `AnimatedCard` (`shared/motion/animated-card.tsx`): `Card` that takes part in a reveal stagger and lifts on hover.
-- *(planned)* `MagneticButton` (`shared/motion/magnetic-button.tsx`): `Button` with a cursor pull, `strength`. Disabled under reduced motion.
-- *(planned)* `Overlay` (`shared/overlay.tsx`): animated dialog shell (backdrop + panel) over `ui/dialog`, using Radix `forceMount` with `AnimatePresence`, so each overlay keeps its own enter and exit animation.
-- *(planned)* `AuroraBackground`, `VisualFrame`, `Logo`, `SocialLinks`, `FormField`.
+
+- _(planned)_ `Section` (`shared/layout/section.tsx`): page band. Props: `id`, `tone` `default | soft`, `spacing` `md | lg`, plus `<section>` props.
+- _(planned)_ `SectionHeading` (`shared/section-heading.tsx`): eyebrow, `h2` and description. Props API to be agreed before it is built.
+- _(planned)_ `Reveal` / `RevealItem` (`shared/motion/reveal.tsx`): scroll-reveal wrappers. Props: `variant`, `stagger`, `delayChildren`, `as`.
+- _(planned)_ `AnimatedCard` (`shared/motion/animated-card.tsx`): `Card` that takes part in a reveal stagger and lifts on hover.
+- _(planned)_ `MagneticButton` (`shared/motion/magnetic-button.tsx`): `Button` with a cursor pull, `strength`. Disabled under reduced motion.
+- _(planned)_ `Overlay` (`shared/overlay.tsx`): animated dialog shell (backdrop + panel) over `ui/dialog`, using Radix `forceMount` with `AnimatePresence`, so each overlay keeps its own enter and exit animation.
+- _(planned)_ `AuroraBackground`, `VisualFrame`, `Logo`, `SocialLinks`, `FormField`.
 
 ## Writing components
 
@@ -152,6 +210,7 @@ export default function SectionHeading({ eyebrow, title, align = "center", size 
 ```
 
 Rules:
+
 - **Composition over configuration.** Pass content as `children` or `ReactNode` props (`title`, `action`, `footer`). Don't add a boolean prop per caller.
 - **No feature knowledge in `ui/` or `shared/`.** No `isProjectModal`-style props. If one caller needs something special, it passes a `className` or a slot.
 - **`className` always merges last** through `cn(...)`, so callers can override. Never build classes with template literals inside `cn`.
@@ -169,17 +228,18 @@ Rules:
 
 ## Naming
 
-| Thing | Convention | Example |
-| --- | --- | --- |
-| Files and folders | kebab-case, no exceptions | `section-heading.tsx`, `personal-projects/` |
-| Components | PascalCase, matching the file name | `SectionHeading` in `section-heading.tsx` |
-| Hooks | `use-*.ts` file, `useX` export | `use-active-section.ts` → `useActiveSection` |
-| Constants | SCREAMING_SNAKE_CASE, `as const` | `SITE`, `SECTIONS`, `SOCIAL_LINKS` |
-| Types | PascalCase; props are `<Component>Props` | `ProjectCardProps`, `SectionId` |
-| Variants | `<component>Variants` | `buttonVariants` |
-| Booleans | `is` / `has` / `should` prefix | `isOpen`, `hasFooter` |
+| Thing             | Convention                               | Example                                      |
+| ----------------- | ---------------------------------------- | -------------------------------------------- |
+| Files and folders | kebab-case, no exceptions                | `section-heading.tsx`, `personal-projects/`  |
+| Components        | PascalCase, matching the file name       | `SectionHeading` in `section-heading.tsx`    |
+| Hooks             | `use-*.ts` file, `useX` export           | `use-active-section.ts` → `useActiveSection` |
+| Constants         | SCREAMING_SNAKE_CASE, `as const`         | `SITE`, `SECTIONS`, `SOCIAL_LINKS`           |
+| Types             | PascalCase; props are `<Component>Props` | `ProjectCardProps`, `SectionId`              |
+| Variants          | `<component>Variants`                    | `buttonVariants`                             |
+| Booleans          | `is` / `has` / `should` prefix           | `isOpen`, `hasFooter`                        |
 
 Exports:
+
 - `ui/` uses **named** exports, and also exports `…Variants` and `…Props`.
 - `shared/`, `modules/` and `hooks/` use a **default** export for the component or hook, plus named exports for its `…Props` type and any constants.
 - `lib/`, `content/` and `types/` use **named** exports only.
@@ -189,7 +249,11 @@ Exports:
 
 ## TypeScript
 
-- `tsconfig.json`: `strict: true`, `noUncheckedIndexedAccess: true`, `allowJs: false` once the migration is finished.
+- `tsconfig.json`: `strict: true`, `noUncheckedIndexedAccess: true`, `allowJs: false`. `make typecheck` must pass with zero errors.
+- **Every source file is `.ts` or `.tsx`.** The only `.mjs` files are tool configs that need plain JavaScript to load (`eslint.config.mjs`, `postcss.config.mjs`, `commitlint.config.mjs`). `next.config.ts` is TypeScript.
+- **Indexed access is checked.** `array[i]` and `record[key]` are `T | undefined`. Handle it with a guard (`if (!pos) return null;`), by naming the item you mean instead of `STOPS[0]` (`const ORIGIN = {...}`), or by typing the key as a union (`Record<ProjectVisualKey, ...>`). Never with `!` or `as`.
+- `global.d.ts` references Next's static-image types, because `next-env.d.ts` is gitignored and only exists after a build. Don't delete it.
+- Content types live in `types/content.ts` and are used to annotate the exports of the content file (`export const projects: Project[] = [...]`). Keep literal-union keys (`ProjectVisualKey`) so lookup tables stay exhaustive.
 - **No `any`.** `@typescript-eslint/no-explicit-any` is an error and `eslint-disable` for it is not accepted. Use instead:
   - `unknown` plus narrowing for untrusted input (form data, `localStorage`, JSON);
   - generics for reusable helpers (`function pick<T>(…)`);
@@ -233,11 +297,12 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
 
 - **ESLint** (flat config): `next/core-web-vitals` + `next/typescript`, plus:
   - `@typescript-eslint/no-explicit-any`: error
+  - `@typescript-eslint/no-unused-vars` with `ignoreRestSiblings` (so `const { as, ...rest } = props` is allowed)
   - `@typescript-eslint/consistent-type-imports`, `consistent-type-assertions` (`as const` only), `no-non-null-assertion`
   - `import/order`: groups builtin → external → internal (`@/`) → sibling, a blank line between groups, alphabetized; `import type` statements last
   - `no-restricted-imports`: no `../`, plus the layer boundaries in the table above
-- **Prettier** with `prettier-plugin-tailwindcss` (class sorting). Double quotes, semicolons, 2-space indent, `printWidth` 110. Don't hand-format; run `npm run format`.
-- **Commits**: Conventional Commits (`feat:`, `fix:`, `refactor:`, `chore:`, `style:`, `docs:`), imperative and lowercase, one logical change per commit.
+- **Prettier** with `prettier-plugin-tailwindcss` (class sorting). Double quotes, semicolons, 2-space indent, `printWidth` 110. Don't hand-format; run `make format`.
+- **Commits and hooks**: husky + commitlint enforce the commit message rules, and a pre-push build. One logical change per commit. The owner makes the commits. See "Git workflow".
 
 ## Deliberate differences from SBR Success
 
