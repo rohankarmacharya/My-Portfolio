@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 
-// Shapes of the content in app/data/portfolioData. Cross-cutting types only: a type used by a
+// Shapes of the content in content/portfolio-data. Cross-cutting types only: a type used by a
 // single component lives next to that component.
 
 export type TechItem = { name: string; icon: IconType | null };

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
-import useIsDarkMode from "./useIsDarkMode";
+import useIsDarkMode from "@/hooks/use-is-dark-mode";
 
 const ThemeToggle = ({ className = "" }) => {
   const isDark = useIsDarkMode();

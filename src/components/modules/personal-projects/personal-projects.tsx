@@ -1,12 +1,12 @@
 import React from "react";
 import { motion } from "motion/react";
-import { fadeUp, stagger, viewport } from "./motionVariants";
-import { personalProjects } from "@/app/data/portfolioData";
-import VisualFrame from "./Projects/visuals/VisualFrame";
-import BodhyaVisual from "./PersonalWork/visuals/BodhyaVisual";
-import SujhavMitraVisual from "./PersonalWork/visuals/SujhavMitraVisual";
-import BarcodeVisual from "./PersonalWork/visuals/BarcodeVisual";
-import DigitalYatraVisual from "./PersonalWork/visuals/DigitalYatraVisual";
+import { fadeUp, stagger, viewport } from "@/lib/motion/variants";
+import { personalProjects } from "@/content/portfolio-data";
+import VisualFrame from "@/components/shared/visual-frame";
+import BodhyaVisual from "@/components/modules/personal-projects/visuals/bodhya-visual";
+import SujhavMitraVisual from "@/components/modules/personal-projects/visuals/sujhav-mitra-visual";
+import BarcodeVisual from "@/components/modules/personal-projects/visuals/barcode-visual";
+import DigitalYatraVisual from "@/components/modules/personal-projects/visuals/digital-yatra-visual";
 
 const VISUALS = {
   bodhya: BodhyaVisual,
@@ -15,7 +15,7 @@ const VISUALS = {
   yatra: DigitalYatraVisual,
 };
 
-const EarlierWork = () => {
+const PersonalProjects = () => {
   return (
     <div id="personal" className="w-full scroll-mt-20 px-[6%] py-20 sm:px-[12%]">
       <motion.p
@@ -114,4 +114,4 @@ const EarlierWork = () => {
   );
 };
 
-export default EarlierWork;
+export default PersonalProjects;

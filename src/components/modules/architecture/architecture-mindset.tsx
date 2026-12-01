@@ -2,8 +2,8 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { fadeUp, drawPath, stagger, viewport } from "./motionVariants";
-import { architectureNodes, architectureEdges } from "@/app/data/portfolioData";
+import { fadeUp, drawPath, stagger, viewport } from "@/lib/motion/variants";
+import { architectureNodes, architectureEdges } from "@/content/portfolio-data";
 
 const POSITIONS = {
   client: { x: 60, y: 150 },

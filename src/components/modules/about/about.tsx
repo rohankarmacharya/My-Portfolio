@@ -2,8 +2,8 @@ import { assets } from "@/assets/assets";
 import React from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { fadeUp, scaleIn, stagger, viewport } from "./motionVariants";
-import { philosophyPrinciples } from "@/app/data/portfolioData";
+import { fadeUp, scaleIn, stagger, viewport } from "@/lib/motion/variants";
+import { philosophyPrinciples } from "@/content/portfolio-data";
 
 const About = () => {
   return (

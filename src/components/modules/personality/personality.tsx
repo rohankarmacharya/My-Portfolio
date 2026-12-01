@@ -2,8 +2,8 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { fadeUp, stagger, viewport } from "./motionVariants";
-import { personalityItems } from "@/app/data/portfolioData";
+import { fadeUp, stagger, viewport } from "@/lib/motion/variants";
+import { personalityItems } from "@/content/portfolio-data";
 
 const Waveform = () => {
   const reduce = useReducedMotion();

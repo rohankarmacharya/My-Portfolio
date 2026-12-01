@@ -1,14 +1,14 @@
 import React from "react";
 import type { ComponentType } from "react";
 import { motion } from "motion/react";
-import { fadeUp, stagger, viewport } from "../motionVariants";
-import VisualFrame from "./visuals/VisualFrame";
-import GrcVisual from "./visuals/GrcVisual";
-import SchoolErpVisual from "./visuals/SchoolErpVisual";
-import TiggVisual from "./visuals/TiggVisual";
-import RbCommerceVisual from "./visuals/RbCommerceVisual";
-import AatmaVedaVisual from "./visuals/AatmaVedaVisual";
-import type { Project, ProjectVisualKey } from "@/app/types/content";
+import { fadeUp, stagger, viewport } from "@/lib/motion/variants";
+import VisualFrame from "@/components/shared/visual-frame";
+import GrcVisual from "@/components/modules/projects/visuals/grc-visual";
+import SchoolErpVisual from "@/components/modules/projects/visuals/school-erp-visual";
+import TiggVisual from "@/components/modules/projects/visuals/tigg-visual";
+import RbCommerceVisual from "@/components/modules/projects/visuals/rb-commerce-visual";
+import AatmaVedaVisual from "@/components/modules/projects/visuals/aatma-veda-visual";
+import type { Project, ProjectVisualKey } from "@/types/content";
 
 const VISUALS: Record<ProjectVisualKey, ComponentType> = {
   grc: GrcVisual,

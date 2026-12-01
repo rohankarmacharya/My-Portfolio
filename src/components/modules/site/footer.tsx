@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 import { assets } from "@/assets/assets";
-import useIsDarkMode from "./useIsDarkMode";
+import useIsDarkMode from "@/hooks/use-is-dark-mode";
 
 const SOCIALS = [
   {

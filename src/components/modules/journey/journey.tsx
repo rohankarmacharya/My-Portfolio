@@ -2,8 +2,8 @@
 
 import React from "react";
 import { motion } from "motion/react";
-import { fadeUp, drawPath, stagger, viewport } from "./motionVariants";
-import { journey } from "@/app/data/portfolioData";
+import { fadeUp, drawPath, stagger, viewport } from "@/lib/motion/variants";
+import { journey } from "@/content/portfolio-data";
 
 const Journey = () => {
   return (

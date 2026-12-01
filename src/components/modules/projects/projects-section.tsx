@@ -3,12 +3,12 @@
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "motion/react";
-import { fadeUp, viewport } from "../motionVariants";
-import { projects } from "@/app/data/portfolioData";
-import type { Project } from "@/app/types/content";
-import ProjectCard from "./ProjectCard";
+import { fadeUp, viewport } from "@/lib/motion/variants";
+import { projects } from "@/content/portfolio-data";
+import type { Project } from "@/types/content";
+import ProjectCard from "./project-card";
 
-const ProjectModal = dynamic(() => import("./ProjectModal"), { ssr: false });
+const ProjectModal = dynamic(() => import("./project-modal"), { ssr: false });
 
 const ProjectsSection = () => {
   const [selected, setSelected] = useState<Project | null>(null);

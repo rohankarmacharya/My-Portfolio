@@ -4,8 +4,8 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { IconType } from "react-icons";
 import { SiGooglegemini, SiLangchain } from "react-icons/si";
-import { fadeUp, stagger, scaleIn, viewport } from "./motionVariants";
-import { aiExperience } from "@/app/data/portfolioData";
+import { fadeUp, stagger, scaleIn, viewport } from "@/lib/motion/variants";
+import { aiExperience } from "@/content/portfolio-data";
 
 const ICONS: Record<string, IconType> = { "Gemini API": SiGooglegemini, LangChain: SiLangchain };
 

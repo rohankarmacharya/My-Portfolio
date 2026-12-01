@@ -5,9 +5,9 @@ import type { FormEvent } from "react";
 import Image from "next/image";
 import { assets } from "@/assets/assets";
 import { motion } from "motion/react";
-import { fadeUp, viewport } from "./motionVariants";
-import MagneticButton from "./MagneticButton";
-import AuroraBackground from "./AuroraBackground";
+import { fadeUp, viewport } from "@/lib/motion/variants";
+import MagneticButton from "@/components/shared/motion/magnetic-button";
+import AuroraBackground from "@/components/shared/aurora-background";
 
 const Contact = () => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {

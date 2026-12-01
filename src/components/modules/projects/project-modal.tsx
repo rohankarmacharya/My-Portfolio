@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import type { Project } from "@/app/types/content";
+import type { Project } from "@/types/content";
 
 export type ProjectModalProps = {
   project: Project | null;

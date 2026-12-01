@@ -34,7 +34,7 @@ import type {
   Project,
   Stat,
   TechGroup,
-} from "@/app/types/content";
+} from "@/types/content";
 
 // Rotating hero descriptor lines: each one is a real, specific claim, not a buzzword.
 export const heroLines: string[] = [

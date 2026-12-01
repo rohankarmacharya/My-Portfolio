@@ -3,8 +3,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { commandActions } from "@/app/data/portfolioData";
-import type { CommandAction } from "@/app/types/content";
+import { commandActions } from "@/content/portfolio-data";
+import type { CommandAction } from "@/types/content";
 
 const scrollToSection = (id: string) => {
   const el = document.getElementById(id);

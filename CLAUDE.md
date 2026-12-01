@@ -5,7 +5,7 @@ Conventions are adapted from the SBR Success frontend, translated from a monorep
 
 > **Migration status:** the repo is being migrated to these conventions step by step. Code that hasn't been migrated yet may not follow them. Every new file and every file you touch must follow them. Don't migrate files you have no other reason to touch.
 >
-> **Done so far:** all source is TypeScript (strict, no `any`), and everything lives under `src/` with `@/*` → `./src/*`. **Not done yet:** moving files into `components/ui`, `components/shared` and `modules/<feature>`, the `content/` data layer, kebab-case file names, `import/order` and boundary lint rules, and the server/client split of `page.tsx`. Files still sit in `src/app/components/*`, `src/app/data/portfolioData.ts` and `src/app/types/content.ts`.
+> **Done so far:** all source is TypeScript (strict, no `any`); everything lives under `src/`; files are layered into `components/shared`, `components/modules/<feature>`, `content/`, `hooks/`, `lib/` and `types/` with kebab-case names. **Not done yet:** `components/ui` primitives and the shared components from the registry (most are still duplicated inline), splitting `content/portfolio-data.ts` into per-module files and moving inline copy into it, `import/order` and boundary lint rules, and the server/client split of `page.tsx`.
 
 This Next.js version may differ from your training data. Before using a Next API you're unsure of, read the matching guide in `node_modules/next/dist/docs/`.
 
@@ -36,7 +36,7 @@ These override everything else in this file. The sections below give the detail 
    - Build UI from `ui/` primitives and `shared/` composites. Check the [registry](#shared-components-and-primitives-registry) first.
    - If nothing fits, extend an existing component with a variant or prop.
    - Create a new shared component only when a pattern is used in 2+ places (the 2+ rule), and add it to the registry.
-8. **UI follows the component layers.** Every piece of UI lives in its layer: `components/ui/` → `components/shared/` → `modules/<feature>/` → `app/`. Each layer imports only from the layers below it. Modules compose primitives and composites instead of re-styling raw elements that a primitive already covers (no hand-built buttons, cards, badges or overlays). See [Component layers](#component-layers).
+8. **UI follows the component layers.** Every piece of UI lives in its layer: `components/ui/` → `components/shared/` → `components/modules/<feature>/` → `app/`. Each layer imports only from the layers below it. Modules compose primitives and composites instead of re-styling raw elements that a primitive already covers (no hand-built buttons, cards, badges or overlays). See [Component layers](#component-layers).
 
 There is no API or database layer in this repo, so there are no rules for them.
 
@@ -77,15 +77,15 @@ Husky runs `commitlint` on every commit (`commitlint.config.mjs`). A message tha
 ```text
 src/
   app/                 # routes only: layout.tsx, page.tsx, opengraph-image.tsx, globals.css, robots.ts, sitemap.ts
-  components/          # SHARED ONLY: anything in here can be used by any module. No feature code.
+  components/
     ui/                # primitives: Button, IconButton, Badge, Card, Eyebrow, Input, Label, Textarea, Dialog, icons
     shared/            # composites built from ui/, used by 2+ modules: Section, SectionHeading, Reveal, Logo, ...
       layout/          # Section and other page-structure pieces
       motion/          # Reveal, RevealItem, AnimatedCard, MagneticButton
-  modules/             # feature code: one folder per page section. Never imported by components/.
-    site/              # navbar, footer, command palette, scroll progress, theme toggle
-    hero/  about/  tech-stack/  projects/  architecture/  ai-experience/
-    journey/  personal-projects/  personality/  contact/
+    modules/           # feature code: one folder per page section. Nothing in ui/ or shared/ may import it.
+      site/            # navbar, footer, command palette, scroll progress, theme toggle
+      hero/  about/  tech-stack/  projects/  architecture/  ai-experience/
+      journey/  personal-projects/  personality/  contact/
   content/             # all portfolio content and site config, typed (projects.ts, site.ts, sections.ts, ...)
   hooks/               # use-*.ts, reusable React hooks
   lib/
@@ -100,23 +100,23 @@ public/                # files served by URL (résumé PDF)
 
 Path alias: `@/*` → `./src/*`. Always import through `@/`. Parent-relative imports (`../`) are banned by lint. Same-folder `./` imports are fine.
 
-**`components/` holds only `ui/` and `shared/`.** If a file is specific to one section, it lives in that section's folder under `modules/`, never in `components/`. That is what makes `components/` mean "safe to reuse anywhere".
+**Inside `components/`, reusability is set by the folder.** `ui/` and `shared/` are safe to use from any module. `modules/<feature>/` belongs to one section and nothing else imports it. A file specific to one section goes in that section's module folder, never at the root of `components/`, `ui/` or `shared/`. The boundary lint rules enforce this, because `components/` holding all three layers means the folder name alone no longer says what is reusable.
 
 ## Component layers
 
-| Layer                                  | Lives in             | May import                                                                                              | Must not import                                                                              |
-| -------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Primitive                              | `components/ui/`     | `lib/`, `types/`, third-party                                                                           | `components/shared/`, `modules/`, `content/`, `hooks/` that read app state                   |
-| Shared composite                       | `components/shared/` | `components/ui/`, `lib/`, `hooks/`, `types/`                                                            | `modules/`, `content/` (except `site.ts` / `sections.ts`, for components like `SocialLinks`) |
-| Module (feature)                       | `modules/<feature>/` | `components/ui/`, `components/shared/`, `lib/`, `hooks/`, `content/`, `types/`, files in its own folder | another module's folder                                                                      |
-| Route                                  | `app/`               | everything                                                                                              | none                                                                                         |
-| `lib/`, `hooks/`, `content/`, `types/` | n/a                  | each other and third-party                                                                              | `components/`, `modules/`                                                                    |
+| Layer                                  | Lives in                        | May import                                                                                              | Must not import                                                                                         |
+| -------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Primitive                              | `components/ui/`                | `lib/`, `types/`, third-party                                                                           | `components/shared/`, `components/modules/`, `content/`, `hooks/` that read app state                   |
+| Shared composite                       | `components/shared/`            | `components/ui/`, `lib/`, `hooks/`, `types/`                                                            | `components/modules/`, `content/` (except `site.ts` / `sections.ts`, for components like `SocialLinks`) |
+| Module (feature)                       | `components/modules/<feature>/` | `components/ui/`, `components/shared/`, `lib/`, `hooks/`, `content/`, `types/`, files in its own folder | another module's folder                                                                                 |
+| Route                                  | `app/`                          | everything                                                                                              | none                                                                                                    |
+| `lib/`, `hooks/`, `content/`, `types/` | n/a                             | each other and third-party                                                                              | `components/` (all of it)                                                                               |
 
 ESLint enforces these boundaries. If you need something from another module, it belongs in `components/shared/` (or `components/ui/`). Move it there. Don't import across modules.
 
 **The 2+ rule: a pattern becomes a shared component only when it is used in two or more places.**
 
-- **Used once:** it stays local, either inline or as a file in that module's folder. Don't extract it "for later". Example: the Hero's floating glass tags stay in `modules/hero/`; they are not a `Badge` variant.
+- **Used once:** it stays local, either inline or as a file in that module's folder. Don't extract it "for later". Example: the Hero's floating glass tags stay in `components/modules/hero/`; they are not a `Badge` variant.
 - **Used 2+ times, all inside one module:** extract it as a local component in that module's folder.
 - **Used 2+ times across modules:** extract it to `components/ui/` (a single element with no app knowledge) or `components/shared/` (a composite of primitives).
 - When a second module needs a module-local component, move it into `components/shared/` or `components/ui/` at that point.
@@ -125,7 +125,7 @@ ESLint enforces these boundaries. If you need something from another module, it 
 
 - **`ui/`** holds a single styled element or a headless behavior wrapper with no app knowledge. It works anywhere, takes all content through props, and has no data imports.
 - **`shared/`** holds composites of primitives used across modules.
-- **`modules/<feature>/`** (outside `components/`) holds everything else for that section, including its local building blocks (e.g. `tech-chip.tsx` in `tech-stack/`).
+- **`components/modules/<feature>/`** holds everything else for that section, including its local building blocks (e.g. `tech-chip.tsx` in `tech-stack/`).
 
 **Keep props minimal.** Every prop and every variant value must have at least one current caller. No speculative options ("might need `align="right"` someday"). Add the option in the change that first uses it. Remove a prop or variant when its last caller goes away.
 
@@ -245,7 +245,7 @@ Exports:
 - `lib/`, `content/` and `types/` use **named** exports only.
 - Next route files use the default export that Next requires.
 
-**Barrel files:** an `index.ts` only for a folder that acts as one unit with a public API (e.g. `modules/projects/visuals/index.ts` exporting the registry). Never put a barrel at the root of `ui/`, `shared/`, `modules/`, `lib/` or `hooks/`. Import from the file directly.
+**Barrel files:** an `index.ts` only for a folder that acts as one unit with a public API (e.g. `components/modules/projects/visuals/index.ts` exporting the registry). Never put a barrel at the root of `ui/`, `shared/`, `modules/`, `lib/` or `hooks/`. Import from the file directly.
 
 ## TypeScript
 
