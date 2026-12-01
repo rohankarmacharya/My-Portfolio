@@ -6,20 +6,11 @@ import React, { useEffect, useState } from "react";
 
 import { assets } from "@/assets/assets";
 import MagneticButton from "@/components/shared/motion/magnetic-button";
+import { SECTIONS } from "@/content/sections";
 import useIsDarkMode from "@/hooks/use-is-dark-mode";
 
 import CommandPalette from "./command-palette";
 import ThemeToggle from "./theme-toggle";
-
-const NAV_LINKS = [
-  { id: "top", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "work", label: "Work" },
-  { id: "stack", label: "Stack" },
-  { id: "journey", label: "Journey" },
-  { id: "personal", label: "Personal" },
-  { id: "contact", label: "Contact" },
-];
 
 const Navbar = () => {
   const [isScroll, setIsScroll] = useState(false);
@@ -34,7 +25,7 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    const sections = NAV_LINKS.map(({ id }) => document.getElementById(id)).filter(
+    const sections = SECTIONS.map(({ id }) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null,
     );
     // A section's own intersection-crossing events go quiet while the user
@@ -42,29 +33,44 @@ const Navbar = () => {
     // IntersectionObserver-entries approach into showing a stale neighbor.
     // Recomputing "current section" directly from geometry on every scroll
     // tick is robust regardless of how tall any given section is.
+    // The winner is picked by position, not list order: the passed section lowest on the page.
+    // At the very bottom the lowest section wins, since a short last section can't scroll up to
+    // the line.
     const REFERENCE_LINE = 160;
+    const BOTTOM_TOLERANCE = 2;
 
     const handleScroll = () => {
       setIsScroll(window.scrollY > 50);
 
-      let current = sections[0]?.id;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - BOTTOM_TOLERANCE;
+      let current: HTMLElement | undefined;
+      let currentTop = -Infinity;
       for (const section of sections) {
-        if (section.getBoundingClientRect().top - REFERENCE_LINE <= 0) {
-          current = section.id;
+        const top = section.getBoundingClientRect().top;
+        if ((atBottom || top <= REFERENCE_LINE) && top > currentTop) {
+          current = section;
+          currentTop = top;
         }
       }
-      if (current) setActive(current);
+      if (current) setActive(current.id);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    // Resizes and late layout shifts (fonts, images) move sections without a scroll event.
+    const resizeObserver = new ResizeObserver(handleScroll);
+    resizeObserver.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      resizeObserver.disconnect();
+    };
   }, []);
 
   return (
     <>
       <nav
-        className={`fixed top-0 z-50 flex w-full items-center px-5 py-4 transition-all duration-300 lg:px-8 xl:px-[8%] ${isScroll ? "glass-panel border-b shadow-sm" : "bg-transparent"}`}
+        className={`fixed top-0 z-50 flex w-full items-center px-5 py-4 transition-all duration-300 lg:px-8 xl:px-[8%] ${isScroll ? "border-b border-border bg-bg/85 shadow-sm backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"}`}
       >
         {/* Logo */}
         <div className="flex items-center">
@@ -81,7 +87,7 @@ const Navbar = () => {
         {/* Desktop Menu */}
         <div className="flex flex-1 justify-center">
           <ul className="hidden items-center gap-1 rounded-full border border-border bg-surface/60 px-3 py-1.5 backdrop-blur-sm md:flex">
-            {NAV_LINKS.map(({ id, label }) => (
+            {SECTIONS.map(({ id, label }) => (
               <li key={id} className="relative">
                 <button
                   onClick={() => scrollToSection(id)}
@@ -155,7 +161,7 @@ const Navbar = () => {
                   <path d="m6.4 5-1.4 1.4 5.6 5.6-5.6 5.6L6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6 6.4 5Z" />
                 </svg>
               </button>
-              {NAV_LINKS.map(({ id, label }) => (
+              {SECTIONS.map(({ id, label }) => (
                 <li key={id}>
                   <button
                     onClick={() => scrollToSection(id)}

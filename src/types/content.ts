@@ -9,6 +9,8 @@ export type TechTier = { key: TechTierKey; label: string; items: TechItem[] };
 
 export type Stat = { value: number; suffix: string; label: string };
 
+export type SectionLink = { id: string; label: string };
+
 export type PhilosophyPrinciple = { title: string; description: string };
 
 export type ProjectVisualKey = "grc" | "school-erp" | "tigg" | "freightconx" | "sbr";

@@ -49,7 +49,8 @@ const Hero = () => {
             <motion.span
               key={tag}
               className="glass-panel absolute rounded-full border border-border px-3 py-1.5 font-mono text-xs text-fg shadow-sm"
-              style={pos}
+              // Never higher than the navbar, however short the viewport.
+              style={{ top: `max(${pos.top}, var(--nav-offset))`, left: pos.left, right: pos.right }}
               initial={{ opacity: 0 }}
               animate={
                 reduceMotion

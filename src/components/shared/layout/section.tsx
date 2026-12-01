@@ -14,7 +14,7 @@ export default function Section({ tone = "default", compact = false, className, 
   return (
     <section
       className={cn(
-        "w-full scroll-mt-20 px-[6%] sm:px-[12%]",
+        "w-full scroll-mt-(--nav-offset) px-[6%] sm:px-[12%]",
         compact ? "py-20" : "py-24",
         tone === "soft" && "bg-bg-soft",
         className,

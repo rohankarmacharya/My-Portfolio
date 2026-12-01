@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useEffect } from "react";
 
 import { assets } from "@/assets/assets";
+import { SECTIONS } from "@/content/sections";
 import useIsDarkMode from "@/hooks/use-is-dark-mode";
 
 const SOCIALS = [
@@ -40,16 +41,6 @@ const SOCIALS = [
   },
 ];
 
-const NAV = [
-  { id: "top", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "work", label: "Work" },
-  { id: "stack", label: "Stack" },
-  { id: "journey", label: "Journey" },
-  { id: "personal", label: "Personal" },
-  { id: "contact", label: "Contact" },
-];
-
 const Footer = () => {
   const isDark = useIsDarkMode();
 
@@ -78,7 +69,7 @@ const Footer = () => {
           </div>
 
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-fg-muted">
-            {NAV.map(({ id, label }) => (
+            {SECTIONS.map(({ id, label }) => (
               <button
                 key={id}
                 onClick={() => scrollToSection(id)}
